@@ -46,6 +46,7 @@ export function TreeApp({
   const [searchQuery, setSearchQuery] = useState("");
   const [zoomMode, setZoomMode] = useState<"normal" | "fit">("normal");
   const [refreshing, setRefreshing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [newlyAddedId, setNewlyAddedId] = useState<string | null>(null);
   const [recentGrowthLevel, setRecentGrowthLevel] = useState<number | null>(
     null
@@ -234,6 +235,34 @@ export function TreeApp({
     setWriteOpen(false);
     setEditingOrnament(null);
   }, []);
+
+  const handleDeleteOrnament = useCallback(
+    async (ornament: OrnamentView) => {
+      setDeleting(true);
+      try {
+        const res = await fetch(
+          `/api/ornaments?id=${encodeURIComponent(ornament.id)}`,
+          { method: "DELETE" }
+        );
+        if (!res.ok) {
+          const data = (await res.json().catch(() => ({}))) as {
+            error?: string;
+          };
+          showToast(data.error || "고명을 삭제하지 못했어요.");
+          return;
+        }
+        setOrnaments((prev) => prev.filter((item) => item.id !== ornament.id));
+        setSelectedId(null);
+        showToast("고명을 삭제했어요.");
+        void syncOrnaments(true);
+      } catch {
+        showToast("네트워크 연결을 확인하고 다시 시도해 주세요.");
+      } finally {
+        setDeleting(false);
+      }
+    },
+    [showToast, syncOrnaments]
+  );
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
@@ -469,14 +498,18 @@ export function TreeApp({
       />
 
       <MessageModal
+        key={selectedOrnament?.id ?? "none"}
         ornament={selectedOrnament}
         displayNumber={selectedIndex + 1}
         navIndex={navIndex}
         navTotal={navIndex >= 0 ? readableOrnaments.length : 0}
+        canDelete={isAdmin}
+        deleting={deleting}
         onClose={() => setSelectedId(null)}
         onPrev={handlePrev}
         onNext={handleNext}
         onEdit={handleStartEdit}
+        onDelete={handleDeleteOrnament}
       />
 
       <AdminLoginModal

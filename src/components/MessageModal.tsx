@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
-import { ChevronLeft, ChevronRight, Lock, Pencil, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Lock,
+  Pencil,
+  Trash2,
+  X,
+} from "lucide-react";
 import {
   COLOR_PALETTE,
   ORNAMENT_META,
@@ -14,10 +22,13 @@ interface MessageModalProps {
   displayNumber: number;
   navIndex: number;
   navTotal: number;
+  canDelete?: boolean;
+  deleting?: boolean;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
   onEdit?: (ornament: OrnamentView) => void;
+  onDelete?: (ornament: OrnamentView) => void;
 }
 
 function formatKoreanDate(iso: string): string {
@@ -39,21 +50,26 @@ export function MessageModal({
   displayNumber,
   navIndex,
   navTotal,
+  canDelete = false,
+  deleting = false,
   onClose,
   onPrev,
   onNext,
   onEdit,
+  onDelete,
 }: MessageModalProps) {
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+
   useEffect(() => {
     if (!ornament) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft" && navTotal > 1) onPrev();
-      if (e.key === "ArrowRight" && navTotal > 1) onNext();
+      if (e.key === "Escape" && !deleting) onClose();
+      if (e.key === "ArrowLeft" && navTotal > 1 && !deleting) onPrev();
+      if (e.key === "ArrowRight" && navTotal > 1 && !deleting) onNext();
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [ornament, navTotal, onClose, onPrev, onNext]);
+  }, [ornament, navTotal, deleting, onClose, onPrev, onNext]);
 
   if (!ornament) return null;
 
@@ -161,12 +177,51 @@ export function MessageModal({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            {ornament.canEdit && onEdit && (
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {canDelete && onDelete && !confirmingDelete && (
+              <button
+                type="button"
+                onClick={() => setConfirmingDelete(true)}
+                disabled={deleting}
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                삭제
+              </button>
+            )}
+
+            {canDelete && onDelete && confirmingDelete && (
+              <div className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => onDelete(ornament)}
+                  disabled={deleting}
+                  className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
+                >
+                  {deleting ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Trash2 className="h-3.5 w-3.5" />
+                  )}
+                  정말 삭제
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingDelete(false)}
+                  disabled={deleting}
+                  className="rounded-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-50"
+                >
+                  취소
+                </button>
+              </div>
+            )}
+
+            {ornament.canEdit && onEdit && !confirmingDelete && (
               <button
                 type="button"
                 onClick={() => onEdit(ornament)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-100 px-3.5 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-200"
+                disabled={deleting}
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-100 px-3.5 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-200 disabled:opacity-50"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 수정하기
