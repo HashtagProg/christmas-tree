@@ -8,16 +8,16 @@ import {
   getTreeMetrics,
   type TierBounds,
 } from "@/lib/treeGeometry";
-import { ORNAMENT_META, type OrnamentMessage } from "@/types/ornament";
+import { ORNAMENT_META, type OrnamentView } from "@/types/ornament";
 import { OrnamentGlyph } from "./OrnamentSvg";
 
 interface ChristmasTreeProps {
-  ornaments: OrnamentMessage[];
+  ornaments: OrnamentView[];
   zoomMode: "normal" | "fit";
   searchQuery: string;
   newlyAddedId: string | null;
   recentGrowthTierIndex: number | null;
-  onSelectOrnament: (ornament: OrnamentMessage) => void;
+  onSelectOrnament: (ornament: OrnamentView) => void;
   onClickEmptySlot: () => void;
 }
 
@@ -28,7 +28,6 @@ function buildTierPath(tier: TierBounds): string {
   const topRightX = centerX + topWidth / 2;
   const midY = topY + (bottomY - topY) * 0.56;
 
-  // Scalloped pine bottom edge (4 gentle bough waves)
   const w = width / 4;
   const dip = 16;
 
@@ -58,7 +57,9 @@ function buildTierPath(tier: TierBounds): string {
   ].join(" ");
 }
 
-function buildGarlandPoints(tier: TierBounds): Array<{ x: number; y: number; color: string; delay: string }> {
+function buildGarlandPoints(
+  tier: TierBounds
+): Array<{ x: number; y: number; color: string; delay: string }> {
   const yStart = tier.topY + (tier.tierIndex === 0 ? 52 : 56);
   const yEnd = tier.bottomY - 20;
   const xStart = tier.leftX + tier.width * 0.16;
@@ -112,18 +113,22 @@ export function ChristmasTree({
     if (!normalizedQuery) return null;
     const set = new Set<string>();
     for (const o of ornaments) {
-      if (
-        o.author.toLowerCase().includes(normalizedQuery) ||
-        o.message.toLowerCase().includes(normalizedQuery) ||
-        ORNAMENT_META[o.type].label.includes(normalizedQuery)
-      ) {
+      const authorMatch =
+        o.canRead && o.author
+          ? o.author.toLowerCase().includes(normalizedQuery)
+          : false;
+      const messageMatch =
+        o.canRead && o.message
+          ? o.message.toLowerCase().includes(normalizedQuery)
+          : false;
+      const typeMatch = ORNAMENT_META[o.type].label.includes(normalizedQuery);
+      if (authorMatch || messageMatch || typeMatch) {
         set.add(o.id);
       }
     }
     return set;
   }, [ornaments, normalizedQuery]);
 
-  // Smoothly scroll to newly hung ornament
   useEffect(() => {
     if (!newlyAddedId) return;
     const el = nodeRefs.current[newlyAddedId];
@@ -132,7 +137,6 @@ export function ChristmasTree({
     }
   }, [newlyAddedId, metrics.tierCount]);
 
-  // Smoothly scroll to first matched ornament when searching
   useEffect(() => {
     if (!normalizedQuery || !matchingIds || matchingIds.size === 0) return;
     const firstId = matchingIds.values().next().value;
@@ -147,7 +151,6 @@ export function ChristmasTree({
   const crownY = metrics.tiers[0].topY - 8;
   const groundY = metrics.trunkRect.y + metrics.trunkRect.height;
 
-  // Render tiers bottom-to-top so upper boughs overlap lower boughs naturally
   const tiersBottomUp = [...metrics.tiers].reverse();
 
   return (
@@ -163,7 +166,9 @@ export function ChristmasTree({
             ? "max-h-[calc(100vh-140px)] max-w-[780px]"
             : "max-w-[760px]"
         }`}
-        style={isFit ? { width: "auto", maxWidth: "min(100%, 780px)" } : undefined}
+        style={
+          isFit ? { width: "auto", maxWidth: "min(100%, 780px)" } : undefined
+        }
         role="img"
         aria-label={`현재 ${metrics.growthLabel}, 총 ${ornaments.length}개의 장식이 달린 크리스마스 트리`}
       >
@@ -194,6 +199,11 @@ export function ChristmasTree({
             <stop offset="50%" stopColor="#f5c542" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#f5c542" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id="ownerAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffeaa7" stopOpacity="0.45" />
+            <stop offset="65%" stopColor="#f5d36b" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#f5d36b" stopOpacity="0" />
+          </radialGradient>
           <filter id="tierShadow" x="-15%" y="-15%" width="130%" height="140%">
             <feDropShadow
               dx="0"
@@ -212,7 +222,10 @@ export function ChristmasTree({
         <ellipse
           cx={CENTER_X}
           cy={groundY + 14}
-          rx={Math.min(340, metrics.tiers[metrics.tiers.length - 1].width * 0.54 + 54)}
+          rx={Math.min(
+            340,
+            metrics.tiers[metrics.tiers.length - 1].width * 0.54 + 54
+          )}
           ry="44"
           fill="url(#snowGroundGrad)"
         />
@@ -234,7 +247,6 @@ export function ChristmasTree({
           rx="8"
           fill="url(#trunkGrad)"
         />
-        {/* Bark vertical lines */}
         <line
           x1={metrics.trunkRect.x + metrics.trunkRect.width * 0.3}
           y1={metrics.trunkRect.y + 8}
@@ -282,13 +294,16 @@ export function ChristmasTree({
             >
               <path
                 d={buildTierPath(tier)}
-                fill={tier.tierIndex % 2 === 0 ? "url(#pineGrad0)" : "url(#pineGrad1)"}
+                fill={
+                  tier.tierIndex % 2 === 0
+                    ? "url(#pineGrad0)"
+                    : "url(#pineGrad1)"
+                }
                 stroke="#0c3d2c"
                 strokeWidth="2"
                 strokeLinejoin="round"
               />
 
-              {/* Delicate snow frosting along left and right outer tips */}
               <path
                 d={`M ${tier.leftX + 4} ${tier.bottomY - 6} Q ${tier.leftX + 18} ${tier.bottomY + 2}, ${tier.leftX + 34} ${tier.bottomY - 2}`}
                 fill="none"
@@ -306,7 +321,6 @@ export function ChristmasTree({
                 opacity="0.58"
               />
 
-              {/* Warm fairy light garland */}
               {garlandPath && (
                 <path
                   d={garlandPath}
@@ -404,7 +418,7 @@ export function ChristmasTree({
           </g>
         ))}
 
-        {/* Placed ornaments (outer g translates, inner g animates hover/pop) */}
+        {/* Placed ornaments */}
         {ornaments.map((ornament) => {
           const slot = getSlotLocation(ornament.slotIndex);
           const x = slot.x + ornament.jitterX;
@@ -413,6 +427,11 @@ export function ChristmasTree({
             matchingIds !== null && matchingIds.has(ornament.id);
           const isDimmed = matchingIds !== null && !isMatched;
           const isNew = newlyAddedId === ornament.id;
+          const label = ORNAMENT_META[ornament.type].label;
+          const tooltipText =
+            ornament.canRead && ornament.author
+              ? `${ornament.author} - ${label}${ornament.isOwner ? " (내 장식)" : ""}`
+              : `비밀 장식 - ${label}`;
 
           return (
             <g
@@ -435,9 +454,26 @@ export function ChristmasTree({
               }}
               role="button"
               tabIndex={0}
-              aria-label={`${ornament.author}님의 ${ORNAMENT_META[ornament.type].label} 장식 글 보기`}
+              aria-label={tooltipText}
             >
-              <title>{`${ornament.author} - ${ORNAMENT_META[ornament.type].label}`}</title>
+              <title>{tooltipText}</title>
+
+              {/* Subtle golden aura so visitors can spot their own ornaments */}
+              {ornament.isOwner && (
+                <g pointerEvents="none">
+                  <circle cx="0" cy="2" r="30" fill="url(#ownerAura)" />
+                  <circle
+                    cx="0"
+                    cy="2"
+                    r="23"
+                    fill="none"
+                    stroke="#ffe285"
+                    strokeWidth="1.2"
+                    strokeDasharray="3 3"
+                    opacity="0.72"
+                  />
+                </g>
+              )}
 
               {isMatched && (
                 <circle

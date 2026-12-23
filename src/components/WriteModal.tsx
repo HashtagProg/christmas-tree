@@ -1,22 +1,24 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Loader2, Shuffle, Sparkles, X } from "lucide-react";
+import { Loader2, Save, Shuffle, Sparkles, X } from "lucide-react";
 import {
   COLOR_PALETTE,
   ORNAMENT_COLORS,
   ORNAMENT_META,
   ORNAMENT_TYPES,
   type OrnamentColor,
-  type OrnamentMessage,
   type OrnamentType,
+  type OrnamentView,
 } from "@/types/ornament";
 import { OrnamentIcon } from "./OrnamentSvg";
 
 interface WriteModalProps {
   open: boolean;
+  editingOrnament?: OrnamentView | null;
   onClose: () => void;
-  onCreated: (ornament: OrnamentMessage) => void;
+  onCreated: (ornament: OrnamentView) => void;
+  onUpdated: (ornament: OrnamentView) => void;
 }
 
 const MAX_AUTHOR = 16;
@@ -26,11 +28,23 @@ function pickRandom<T>(arr: readonly T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
-  const [type, setType] = useState<OrnamentType>("stocking");
-  const [color, setColor] = useState<OrnamentColor>("crimson");
-  const [author, setAuthor] = useState("");
-  const [message, setMessage] = useState("");
+export function WriteModal({
+  open,
+  editingOrnament = null,
+  onClose,
+  onCreated,
+  onUpdated,
+}: WriteModalProps) {
+  const isEditing = Boolean(editingOrnament);
+
+  const [type, setType] = useState<OrnamentType>(
+    editingOrnament?.type ?? "stocking"
+  );
+  const [color, setColor] = useState<OrnamentColor>(
+    editingOrnament?.color ?? "crimson"
+  );
+  const [author, setAuthor] = useState(editingOrnament?.author ?? "");
+  const [message, setMessage] = useState(editingOrnament?.message ?? "");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -71,28 +85,47 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
     setSubmitting(true);
     try {
       const res = await fetch("/api/ornaments", {
-        method: "POST",
+        method: isEditing ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          author: trimmedAuthor,
-          message: trimmedMessage,
-          type,
-          color,
-        }),
+        body: JSON.stringify(
+          isEditing
+            ? {
+                id: editingOrnament!.id,
+                author: trimmedAuthor,
+                message: trimmedMessage,
+                type,
+                color,
+              }
+            : {
+                author: trimmedAuthor,
+                message: trimmedMessage,
+                type,
+                color,
+              }
+        ),
       });
       const data = (await res.json()) as {
-        ornament?: OrnamentMessage;
+        ornament?: OrnamentView;
         error?: string;
       };
 
       if (!res.ok || !data.ornament) {
-        setError(data.error || "장식을 달지 못했어요. 다시 시도해 주세요.");
+        setError(
+          data.error ||
+            (isEditing
+              ? "장식을 수정하지 못했어요. 다시 시도해 주세요."
+              : "장식을 달지 못했어요. 다시 시도해 주세요.")
+        );
         return;
       }
 
-      setAuthor("");
-      setMessage("");
-      onCreated(data.ornament);
+      if (isEditing) {
+        onUpdated(data.ornament);
+      } else {
+        setAuthor("");
+        setMessage("");
+        onCreated(data.ornament);
+      }
       onClose();
     } catch {
       setError("네트워크 연결을 확인하고 다시 시도해 주세요.");
@@ -128,10 +161,12 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
             className="text-xl font-bold text-amber-100"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            트리에 장식 달기
+            {isEditing ? "내 장식 수정하기" : "트리에 장식 달기"}
           </h2>
           <p className="mt-1 text-sm text-slate-300">
-            마음이 담긴 글을 쓰면 고른 장식물이 트리에 매달려요.
+            {isEditing
+              ? "원하는 모양, 색상, 메시지를 자유롭게 수정할 수 있어요."
+              : "작성한 글은 비밀로 보관되며 본인과 몽피아님만 볼 수 있어요."}
           </p>
         </div>
 
@@ -159,7 +194,6 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Ornament type grid */}
           <div>
             <span className="mb-2 block text-xs font-semibold text-slate-300">
               장식물 모양
@@ -188,7 +222,6 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
             </div>
           </div>
 
-          {/* Color swatches */}
           <div>
             <span className="mb-2 block text-xs font-semibold text-slate-300">
               색상
@@ -221,7 +254,6 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
             </div>
           </div>
 
-          {/* Author input */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label
@@ -245,7 +277,6 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
             />
           </div>
 
-          {/* Message textarea */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label
@@ -264,7 +295,7 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
               maxLength={MAX_MESSAGE}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="모두에게 전하고 싶은 따뜻한 크리스마스 인사를 적어주세요."
+              placeholder="몽피아에게 전하고 싶은 따뜻한 크리스마스 인사를 적어주세요."
               className="w-full resize-none rounded-xl border border-white/15 bg-slate-950/55 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-slate-400/70 outline-none transition focus:border-amber-300/70 focus:ring-2 focus:ring-amber-300/20"
             />
           </div>
@@ -292,7 +323,12 @@ export function WriteModal({ open, onClose, onCreated }: WriteModalProps) {
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  다는 중...
+                  {isEditing ? "저장 중..." : "다는 중..."}
+                </>
+              ) : isEditing ? (
+                <>
+                  <Save className="h-4 w-4" />
+                  수정 저장
                 </>
               ) : (
                 <>

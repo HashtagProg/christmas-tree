@@ -1,21 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, Pencil, X } from "lucide-react";
 import {
   COLOR_PALETTE,
   ORNAMENT_META,
-  type OrnamentMessage,
+  type OrnamentView,
 } from "@/types/ornament";
 import { OrnamentIcon } from "./OrnamentSvg";
 
 interface MessageModalProps {
-  ornament: OrnamentMessage | null;
-  currentIndex: number;
-  total: number;
+  ornament: OrnamentView | null;
+  displayNumber: number;
+  navIndex: number;
+  navTotal: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
+  onEdit?: (ornament: OrnamentView) => void;
 }
 
 function formatKoreanDate(iso: string): string {
@@ -34,27 +36,30 @@ function formatKoreanDate(iso: string): string {
 
 export function MessageModal({
   ornament,
-  currentIndex,
-  total,
+  displayNumber,
+  navIndex,
+  navTotal,
   onClose,
   onPrev,
   onNext,
+  onEdit,
 }: MessageModalProps) {
   useEffect(() => {
     if (!ornament) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft" && total > 1) onPrev();
-      if (e.key === "ArrowRight" && total > 1) onNext();
+      if (e.key === "ArrowLeft" && navTotal > 1) onPrev();
+      if (e.key === "ArrowRight" && navTotal > 1) onNext();
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [ornament, total, onClose, onPrev, onNext]);
+  }, [ornament, navTotal, onClose, onPrev, onNext]);
 
   if (!ornament) return null;
 
   const meta = ORNAMENT_META[ornament.type];
   const palette = COLOR_PALETTE[ornament.color];
+  const isLocked = !ornament.canRead;
 
   return (
     <div
@@ -67,7 +72,6 @@ export function MessageModal({
       }}
     >
       <div className="relative w-full max-w-md rounded-3xl border border-amber-200/30 bg-[#fbf6ec] p-6 text-slate-800 shadow-2xl shadow-black/60 sm:p-7">
-        {/* Decorative top accent line */}
         <div
           className="absolute inset-x-8 top-0 h-1.5 rounded-b-full"
           style={{ backgroundColor: palette.primary }}
@@ -88,64 +92,108 @@ export function MessageModal({
             className="mb-3 flex h-24 w-24 items-center justify-center rounded-full shadow-inner ring-1 ring-black/5"
             style={{ backgroundColor: `${palette.primary}1a` }}
           >
-            <OrnamentIcon type={ornament.type} color={ornament.color} size={66} />
+            <OrnamentIcon
+              type={ornament.type}
+              color={ornament.color}
+              size={66}
+            />
           </div>
 
-          <span
-            className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
-            style={{
-              backgroundColor: `${palette.primary}1f`,
-              color: palette.dark,
-            }}
-          >
-            #{currentIndex + 1}번째 장식 · {meta.label}
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <span
+              className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
+              style={{
+                backgroundColor: `${palette.primary}1f`,
+                color: palette.dark,
+              }}
+            >
+              #{displayNumber}번째 {isLocked ? "비밀 " : ""}장식 · {meta.label}
+            </span>
+            {ornament.isOwner && (
+              <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-300/70">
+                내 장식
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Postcard message content */}
-        <div className="rounded-2xl border border-amber-900/10 bg-white/80 px-5 py-5 shadow-sm">
-          <p className="min-h-[84px] whitespace-pre-wrap break-words text-[15px] leading-relaxed text-slate-800">
-            {ornament.message}
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-end justify-between gap-3">
-          <div>
+        {isLocked ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-900/10 bg-white/80 px-5 py-7 text-center shadow-sm">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+              <Lock className="h-5 w-5" />
+            </div>
             <p
               id="message-modal-title"
-              className="text-base font-bold text-slate-900"
+              className="text-base font-bold text-slate-800"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              From. {ornament.author}
+              비밀 장식이에요
             </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              작성자 본인이나 로그인한 몽피아님만 내용을 볼 수 있어요.
+            </p>
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-amber-900/10 bg-white/80 px-5 py-5 shadow-sm">
+            <p className="min-h-[84px] whitespace-pre-wrap break-words text-[15px] leading-relaxed text-slate-800">
+              {ornament.message}
+            </p>
+          </div>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            {!isLocked && (
+              <p
+                id="message-modal-title"
+                className="text-base font-bold text-slate-900"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                From. {ornament.author}
+              </p>
+            )}
             <p className="mt-0.5 text-xs text-slate-500">
               {formatKoreanDate(ornament.createdAt)}
+              {!isLocked && ornament.updatedAt ? " · 수정됨" : ""}
             </p>
           </div>
 
-          {total > 1 && (
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
+            {ornament.canEdit && onEdit && (
               <button
                 type="button"
-                onClick={onPrev}
-                aria-label="이전 장식 보기"
-                className="rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:bg-amber-50 hover:text-slate-950"
+                onClick={() => onEdit(ornament)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/70 bg-amber-100 px-3.5 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-200"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <Pencil className="h-3.5 w-3.5" />
+                수정하기
               </button>
-              <span className="min-w-[44px] text-center text-xs font-medium text-slate-500">
-                {currentIndex + 1} / {total}
-              </span>
-              <button
-                type="button"
-                onClick={onNext}
-                aria-label="다음 장식 보기"
-                className="rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:bg-amber-50 hover:text-slate-950"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
+            )}
+
+            {navTotal > 1 && navIndex >= 0 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  aria-label="이전 장식 보기"
+                  className="rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:bg-amber-50 hover:text-slate-950"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <span className="min-w-[44px] text-center text-xs font-medium text-slate-500">
+                  {navIndex + 1} / {navTotal}
+                </span>
+                <button
+                  type="button"
+                  onClick={onNext}
+                  aria-label="다음 장식 보기"
+                  className="rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:bg-amber-50 hover:text-slate-950"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

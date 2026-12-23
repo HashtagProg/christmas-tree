@@ -52,16 +52,6 @@ export function Snowfall() {
         />
       ))}
 
-      {/* Soft ambient moon glow */}
-      <div
-        className="absolute right-[8%] top-[6%] h-24 w-24 rounded-full sm:h-32 sm:w-32"
-        style={{
-          background:
-            "radial-gradient(circle at 38% 36%, #fffbe8 0%, #f5e2a8 48%, rgba(245, 226, 168, 0.12) 72%, transparent 100%)",
-          boxShadow: "0 0 64px 20px rgba(255, 236, 173, 0.16)",
-        }}
-      />
-
       {/* Falling snowflakes */}
       {FLAKES.map((flake) => {
         const style = {
