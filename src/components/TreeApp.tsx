@@ -283,10 +283,10 @@ export function TreeApp({
           <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-amber-500/15 px-4 py-3 text-xs leading-relaxed text-amber-100 backdrop-blur-sm">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
             <p>
-              Vercel 환경에 Upstash Redis 저장소가 아직 연결되지 않았어요. Vercel
-              대시보드 → <strong>Storage</strong> 탭에서{" "}
-              <strong>Upstash Redis</strong>를 연결하고 재배포하면 모든 방문자가
-              함께 트리를 꾸밀 수 있습니다.
+              Vercel 환경에 저장소가 아직 연결되지 않았어요. Vercel 대시보드 →{" "}
+              <strong>Storage</strong> 탭에서{" "}
+              <strong>Vercel Blob (또는 Upstash Redis)</strong>을 연결하고
+              재배포하면 모든 방문자가 함께 트리를 꾸밀 수 있습니다.
             </p>
           </div>
         </div>

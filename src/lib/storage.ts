@@ -1,4 +1,5 @@
 import { Redis } from "@upstash/redis";
+import { del, list, put, type ListBlobResultBlob } from "@vercel/blob";
 import { randomUUID } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
@@ -8,11 +9,13 @@ import type {
   StorageMode,
 } from "@/types/ornament";
 
+const ORNAMENT_BLOB_PREFIX = "ornaments/";
 const ORNAMENTS_KEY = "christmas-tree:ornaments";
 const SLOT_SEQ_KEY = "christmas-tree:slot_seq";
 const RATE_LIMIT_PREFIX = "christmas-tree:rl:";
 const RATE_LIMIT_MAX = 8;
 const RATE_LIMIT_WINDOW_SEC = 60;
+const BLOB_FETCH_BATCH_SIZE = 20;
 
 const LOCAL_DATA_DIR = path.join(process.cwd(), ".data");
 const LOCAL_DATA_FILE = path.join(LOCAL_DATA_DIR, "ornaments.json");
@@ -23,6 +26,13 @@ interface LocalStoreShape {
 }
 
 const memoryRateLimit = new Map<string, number[]>();
+const blobContentCache = new Map<string, OrnamentMessage>();
+
+function hasBlobCredentials(): boolean {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID
+  );
+}
 
 function getRedisCredentials(): { url: string; token: string } | null {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
@@ -46,6 +56,7 @@ function getRedisClient(): Redis | null {
 }
 
 export function getStorageMode(): StorageMode {
+  if (hasBlobCredentials()) return "blob";
   if (getRedisCredentials()) return "redis";
   if (process.env.VERCEL) return "unconfigured";
   return "local";
@@ -61,7 +72,11 @@ function parseOrnamentItem(raw: unknown): OrnamentMessage | null {
       return null;
     }
   }
-  if (typeof raw === "object" && "id" in raw && typeof (raw as OrnamentMessage).id === "string") {
+  if (
+    typeof raw === "object" &&
+    "id" in raw &&
+    typeof (raw as OrnamentMessage).id === "string"
+  ) {
     return raw as OrnamentMessage;
   }
   return null;
@@ -83,6 +98,100 @@ function buildOrnament(
     rotation: Math.round((Math.random() * 12 - 6) * 10) / 10,
     createdAt: new Date().toISOString(),
   };
+}
+
+async function listAllOrnamentBlobs(): Promise<ListBlobResultBlob[]> {
+  const blobs: ListBlobResultBlob[] = [];
+  let cursor: string | undefined;
+
+  do {
+    const page = await list({
+      prefix: ORNAMENT_BLOB_PREFIX,
+      cursor,
+      limit: 1000,
+    });
+    blobs.push(...page.blobs);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+
+  blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
+  return blobs;
+}
+
+async function readBlobOrnament(url: string): Promise<OrnamentMessage | null> {
+  const cached = blobContentCache.get(url);
+  if (cached) return cached;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const raw = (await res.json()) as unknown;
+    const parsed = parseOrnamentItem(raw);
+    if (parsed) {
+      blobContentCache.set(url, parsed);
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+async function getBlobOrnaments(): Promise<OrnamentMessage[]> {
+  const blobs = await listAllOrnamentBlobs();
+  const ordered: OrnamentMessage[] = [];
+
+  for (let i = 0; i < blobs.length; i += BLOB_FETCH_BATCH_SIZE) {
+    const batch = blobs.slice(i, i + BLOB_FETCH_BATCH_SIZE);
+    const items = await Promise.all(
+      batch.map((blob) => readBlobOrnament(blob.url))
+    );
+    for (const item of items) {
+      if (item) {
+        ordered.push(item);
+      }
+    }
+  }
+
+  return ordered.map((item, idx) => ({
+    ...item,
+    slotIndex: idx,
+  }));
+}
+
+async function addBlobOrnament(
+  input: CreateOrnamentInput
+): Promise<OrnamentMessage> {
+  const draft = buildOrnament(input, 0);
+  const ts = String(Date.now()).padStart(15, "0");
+  const pathname = `${ORNAMENT_BLOB_PREFIX}${ts}-${draft.id}.json`;
+
+  const uploaded = await put(pathname, JSON.stringify(draft), {
+    access: "public",
+    addRandomSuffix: false,
+    contentType: "application/json",
+  });
+
+  blobContentCache.set(uploaded.url, draft);
+
+  const allBlobs = await listAllOrnamentBlobs();
+  const slotIndex = allBlobs.findIndex((b) => b.pathname === pathname);
+  const finalOrnament: OrnamentMessage = {
+    ...draft,
+    slotIndex: slotIndex >= 0 ? slotIndex : Math.max(0, allBlobs.length - 1),
+  };
+
+  return finalOrnament;
+}
+
+async function deleteBlobOrnament(id: string): Promise<boolean> {
+  const allBlobs = await listAllOrnamentBlobs();
+  const suffix = `-${id}.json`;
+  const target = allBlobs.find((b) => b.pathname.endsWith(suffix));
+  if (!target) return false;
+
+  await del(target.url);
+  blobContentCache.delete(target.url);
+  return true;
 }
 
 async function readLocalStore(): Promise<LocalStoreShape> {
@@ -112,6 +221,10 @@ export async function getOrnaments(): Promise<OrnamentMessage[]> {
     return [];
   }
 
+  if (mode === "blob") {
+    return getBlobOrnaments();
+  }
+
   if (mode === "redis") {
     const redis = getRedisClient();
     if (!redis) return [];
@@ -134,6 +247,10 @@ export async function addOrnament(
   const mode = getStorageMode();
   if (mode === "unconfigured") {
     throw new Error("STORAGE_UNCONFIGURED");
+  }
+
+  if (mode === "blob") {
+    return addBlobOrnament(input);
   }
 
   if (mode === "redis") {
@@ -159,6 +276,10 @@ export async function deleteOrnament(id: string): Promise<boolean> {
   const mode = getStorageMode();
   if (mode === "unconfigured") {
     throw new Error("STORAGE_UNCONFIGURED");
+  }
+
+  if (mode === "blob") {
+    return deleteBlobOrnament(id);
   }
 
   if (mode === "redis") {

@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "저장소(Upstash Redis)가 아직 연결되지 않았어요. Vercel 대시보드의 Storage 탭에서 Upstash Redis를 연결해 주세요.",
+            "저장소가 아직 연결되지 않았어요. Vercel 대시보드의 Storage 탭에서 Vercel Blob (또는 Upstash Redis)을 연결해 주세요.",
         },
         { status: 503 }
       );

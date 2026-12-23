@@ -13,7 +13,7 @@
 - **장식 클릭 → 엽서형 모달**: 이전/다음 버튼과 키보드 방향키(`←`, `→`, `Esc`)로 장식 글 둘러보기
 - **검색 및 전체 보기**: 닉네임·내용·장식 이름으로 찾기, 커진 트리를 한눈에 보는 `전체 보기` 토글
 - **실시간 동기화**: 30초 간격 자동 새로고침 + 수동 새로고침 버튼
-- **별도 DB 스키마 불필요**: Upstash Redis 리스트 하나에 저장 (로컬 개발 시에는 `.data/ornaments.json` 자동 폴백)
+- **별도 DB 없음**: 기본 배포 환경에서는 **Vercel Blob**에 장식마다 개별 불변 JSON 파일(`ornaments/{timestamp}-{id}.json`)로 저장해 동시 작성 충돌 없이 안전하게 보관합니다. (`Upstash Redis` 환경변수가 있으면 Redis로, 로컬 개발 시에는 `.data/ornaments.json`으로 자동 폴백됩니다.)
 
 ---
 
@@ -25,15 +25,16 @@ npm run dev
 ```
 
 브라우저에서 `http://localhost:3000`을 열면 됩니다.  
-로컬 환경에 Redis 환경변수가 없으면 자동으로 `.data/ornaments.json` 파일에 저장됩니다.
+로컬 환경에 Blob / Redis 환경변수가 없으면 자동으로 `.data/ornaments.json` 파일에 저장됩니다.
 
 ---
 
-## Vercel 배포 + Upstash Redis 연결 (무료)
+## Vercel 배포 & 저장소 연결
 
-1. 이 저장소를 GitHub에 푸시하고 **Vercel**에서 Import하여 배포합니다.
-2. Vercel 프로젝트 대시보드 → **Storage** 탭 → **Create Database** → **Upstash Redis** (Free 티어)를 선택해 연결합니다.
-   - `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN` (또는 `KV_REST_API_URL`/`KV_REST_API_TOKEN`)이 자동으로 환경변수에 주입됩니다.
+1. 이 저장소를 **Vercel**에서 Import하여 배포합니다.
+2. Vercel 프로젝트 대시보드 → **Storage** 탭 → **Create Database** → **Vercel Blob** (`icn1` 서울 리전 권장)을 연결합니다.
+   - `BLOB_READ_WRITE_TOKEN` (또는 `BLOB_STORE_ID`)이 자동으로 주입됩니다.
+   - (대안) **Upstash Redis**를 연결해도 별도 코드 수정 없이 자동으로 인식됩니다.
 3. 프로젝트를 한 번 **Redeploy**하면 모든 방문자가 하나의 공용 트리를 함께 꾸밀 수 있습니다.
 
 ---

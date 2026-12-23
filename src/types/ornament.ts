@@ -15,7 +15,7 @@ export type OrnamentColor =
   | "rose"
   | "ivory";
 
-export type StorageMode = "redis" | "local" | "unconfigured";
+export type StorageMode = "blob" | "redis" | "local" | "unconfigured";
 
 export interface OrnamentMetaItem {
   type: OrnamentType;
