@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg-deep: #0c1222;
-  --bg-mid: #162038;
-  --bg-horizon: #262e47;
-  --gold: #f2c86b;
+  --bg-deep: #131933;
+  --bg-plum: #33254b;
+  --bg-coral: #9c4352;
+  --bg-apricot: #e88b54;
+  --bg-gold: #fbd68f;
+  --bg-ridge: #162436;
+  --gold: #f5cc6c;
   --gold-soft: #ffeaa7;
   --snow: #f8fafc;
 }
@@ -24,40 +27,99 @@ body {
 
 body {
   background-image:
-    radial-gradient(ellipse 85% 50% at 50% 0%, rgba(242, 193, 98, 0.16), transparent 65%),
-    radial-gradient(ellipse 65% 45% at 18% 72%, rgba(214, 120, 82, 0.11), transparent 60%),
-    radial-gradient(ellipse 70% 45% at 85% 22%, rgba(245, 211, 107, 0.1), transparent 60%),
-    linear-gradient(180deg, #0b1224 0%, #15213d 48%, #212c48 84%, #2b3248 100%);
+    radial-gradient(ellipse 68% 42% at 50% 38%, rgba(255, 224, 150, 0.38), rgba(235, 118, 72, 0.14) 48%, transparent 72%),
+    linear-gradient(
+      180deg,
+      #131933 0%,
+      #252142 18%,
+      #4a2f52 33%,
+      #9c4352 49%,
+      #df8252 63%,
+      #f6c982 74%,
+      #2b3e52 84%,
+      #162436 100%
+    );
   background-attachment: fixed;
   font-family: var(--font-sans);
-}
-
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -12vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--flake-opacity, 0.72);
-  }
-  85% {
-    opacity: var(--flake-opacity, 0.72);
-  }
-  100% {
-    transform: translate3d(var(--flake-drift, 32px), 108vh, 0) rotate(360deg);
-    opacity: 0;
-  }
 }
 
 @keyframes twinkle {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.88);
+    opacity: 0.25;
+    transform: scale(0.85);
   }
   50% {
+    opacity: 0.92;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sun-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.035);
     opacity: 1;
-    transform: scale(1.18);
+  }
+}
+
+@keyframes sun-rays-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cloud-drift-left {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-26px, 3px, 0);
+  }
+}
+
+@keyframes cloud-drift-right {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, -3px, 0);
+  }
+}
+
+@keyframes crane-soar {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -7px, 0);
+  }
+}
+
+@keyframes mote-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--mote-opacity, 0.72);
+  }
+  80% {
+    opacity: var(--mote-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--mote-drift-x, 28px), -140px, 0);
+    opacity: 0;
   }
 }
 
@@ -146,16 +208,38 @@ body {
   }
 }
 
-.snow-flake {
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
 .twinkle-dot {
   transform-box: fill-box;
   transform-origin: center;
   animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sun-breathe {
+  transform-origin: 720px 325px;
+  animation: sun-breathe 5.8s ease-in-out infinite;
+}
+
+.sun-rays-spin {
+  transform-origin: 720px 325px;
+  animation: sun-rays-rotate 90s linear infinite;
+}
+
+.cloud-drift-left {
+  animation: cloud-drift-left 14s ease-in-out infinite;
+}
+
+.cloud-drift-right {
+  animation: cloud-drift-right 16s ease-in-out infinite;
+}
+
+.crane-soar {
+  animation: crane-soar 9s ease-in-out infinite;
+}
+
+.dawn-mote {
+  animation-name: mote-drift;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
@@ -199,8 +283,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snow-flake,
   .twinkle-dot,
+  .sun-breathe,
+  .sun-rays-spin,
+  .cloud-drift-left,
+  .cloud-drift-right,
+  .crane-soar,
+  .dawn-mote,
   .steam-wisp,
   .garnish-drop-in,
   .bowl-grow-in,

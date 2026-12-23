@@ -17,7 +17,7 @@ import { getBowlMetrics } from "@/lib/bowlGeometry";
 import type { OrnamentView, StorageMode } from "@/types/ornament";
 import { AdminLoginModal } from "./AdminLoginModal";
 import { MessageModal } from "./MessageModal";
-import { Snowfall } from "./Snowfall";
+import { NewYearSunrise } from "./NewYearSunrise";
 import { TteokgukBowl } from "./TteokgukBowl";
 import { WriteModal } from "./WriteModal";
 
@@ -266,7 +266,7 @@ export function TreeApp({
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      <Snowfall />
+      <NewYearSunrise />
 
       {/* Right-sky Moon (no visible hint — double-click / double-tap opens login) */}
       <div
@@ -276,13 +276,13 @@ export function TreeApp({
         className="fixed right-[5%] top-[74px] z-20 h-20 w-20 cursor-default select-none rounded-full sm:right-[7%] sm:top-[84px] sm:h-28 sm:w-28"
         style={{
           background:
-            "radial-gradient(circle at 38% 36%, #fffbe8 0%, #f5e2a8 48%, rgba(245, 226, 168, 0.14) 72%, transparent 100%)",
-          boxShadow: "0 0 64px 20px rgba(255, 236, 173, 0.18)",
+            "radial-gradient(circle at 38% 36%, #fffef5 0%, #f5ebd1 52%, rgba(245, 235, 209, 0.16) 74%, transparent 100%)",
+          boxShadow: "0 0 56px 18px rgba(255, 244, 214, 0.2)",
         }}
       />
 
       {/* Floating top HUD */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-amber-100/10 bg-[#0d1629]/75 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-amber-200/20 bg-[#161a32]/72 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-200 ring-1 ring-amber-200/35">
@@ -393,7 +393,7 @@ export function TreeApp({
         </div>
 
         {searchOpen && (
-          <div className="border-t border-white/10 bg-[#0d1629]/90 px-3 py-2 sm:px-5">
+          <div className="border-t border-amber-200/15 bg-[#161a32]/88 px-3 py-2 sm:px-5">
             <div className="mx-auto flex max-w-5xl items-center gap-2">
               <Search className="h-4 w-4 shrink-0 text-amber-200/80" />
               <input
@@ -460,7 +460,7 @@ export function TreeApp({
 
         {ornaments.length === 0 && (
           <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center px-4">
-            <p className="rounded-full border border-white/15 bg-[#0e172a]/80 px-4 py-2 text-center text-xs text-slate-200 backdrop-blur-md sm:text-sm">
+            <p className="rounded-full border border-amber-200/25 bg-[#161d36]/82 px-4 py-2 text-center text-xs text-amber-50 backdrop-blur-md sm:text-sm">
               아직 국물만 보글보글 끓고 있어요! 빈 자리나 아래 버튼을 눌러 첫 고명을 넣어주세요.
             </p>
           </div>
