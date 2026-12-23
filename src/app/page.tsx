@@ -41,7 +41,7 @@ export default function HomePage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center text-sm text-amber-100/80">
-          트리를 준비하고 있어요...
+          떡국을 끓이고 있어요...
         </div>
       }
     >

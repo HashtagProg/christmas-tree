@@ -10,338 +10,238 @@ interface OrnamentGlyphProps {
 }
 
 /**
- * Handcrafted ornament illustration centered at (0, 0) with top hook at (0, -24).
- * Designed to fit neatly inside a ~52x58 box.
+ * Handcrafted Korean Tteokguk garnish illustration centered at (0, 0).
+ * Designed to float cleanly inside warm creamy beef bone broth (~52x44 box).
  */
 export function OrnamentGlyph({ type, color }: OrnamentGlyphProps) {
   const p = COLOR_PALETTE[color];
 
   return (
     <g>
-      {/* Hanging loop & golden cap pin */}
-      <circle
-        cx="0"
-        cy="-23"
-        r="3.2"
-        fill="none"
-        stroke="#f5d36b"
-        strokeWidth="1.8"
-      />
-      <line
-        x1="0"
-        y1="-19.8"
-        x2="0"
-        y2="-14"
-        stroke="#f5d36b"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
+      {/* Subtle broth ripple shadow underneath each floating garnish */}
+      <ellipse cx="0" cy="7" rx="18" ry="9" fill="#9c7e47" opacity="0.24" />
 
-      {type === "stocking" && (
+      {type === "tteok" && (
         <g>
-          {/* Main stocking body */}
-          <path
-            d="M -6 -10 L 9 -10 L 9 6 C 9 13 6 19 -1 20 L -11 21 C -15 21 -18 17 -17 13 C -16 9 -12 8 -8 8 L -6 8 Z"
+          {/* Back slanted rice cake slice */}
+          <ellipse
+            cx="-6"
+            cy="-3"
+            rx="13.5"
+            ry="8.2"
+            transform="rotate(-22 -6 -3)"
             fill={p.primary}
             stroke={p.dark}
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          {/* Heel & toe accents */}
-          <path
-            d="M -11 21 C -15 21 -18 17 -17 13 C -16 9 -13 8 -10 8 L -10 21 Z"
-            fill={p.accent}
-            opacity="0.92"
-          />
-          <circle cx="8" cy="11" r="4.5" fill={p.accent} opacity="0.88" />
-          {/* Fluffy white cuff */}
-          <rect
-            x="-8.5"
-            y="-14.5"
-            width="20"
-            height="7.5"
-            rx="3.75"
-            fill="#faf6ee"
-            stroke="#dfd5c3"
-            strokeWidth="1.2"
-          />
-          {/* Stitched sparkle */}
-          <circle cx="1.5" cy="1" r="1.4" fill={p.highlight} opacity="0.8" />
-          <path
-            d="M -2.5 5.5 L 5.5 5.5"
-            stroke={p.accent}
-            strokeWidth="1.3"
-            strokeDasharray="2 2"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {type === "star" && (
-        <g>
-          <path
-            d="M 0 -17 L 5.1 -5.8 L 17.4 -4.6 L 8.2 3.8 L 10.7 16 L 0 9.8 L -10.7 16 L -8.2 3.8 L -17.4 -4.6 L -5.1 -5.8 Z"
-            fill={p.primary}
-            stroke={p.dark}
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          {/* Inner glossy facet */}
-          <path
-            d="M 0 -11.5 L 3 -4.5 L 10.5 -3.8 L 4.8 1.5 L 6.3 9 L 0 5.4 L -6.3 9 L -4.8 1.5 L -10.5 -3.8 L -3 -4.5 Z"
-            fill={p.highlight}
-            opacity="0.5"
-          />
-          <circle cx="0" cy="-1.5" r="2.6" fill={p.accent} opacity="0.9" />
-        </g>
-      )}
-
-      {type === "candy-cane" && (
-        <g transform="rotate(-12 0 2)">
-          {/* Base candy cane stroke */}
-          <path
-            d="M -7 -6 C -7 -15 8 -15 8 -5 L 8 18"
-            fill="none"
-            stroke="#faf7f2"
-            strokeWidth="8.5"
-            strokeLinecap="round"
-          />
-          {/* Colored stripes */}
-          <path
-            d="M -7 -6 C -7 -15 8 -15 8 -5 L 8 18"
-            fill="none"
-            stroke={p.primary}
-            strokeWidth="8.5"
-            strokeLinecap="butt"
-            strokeDasharray="4.5 5.2"
-          />
-          {/* Soft dark outline accent */}
-          <path
-            d="M -7 -6 C -7 -15 8 -15 8 -5 L 8 18"
-            fill="none"
-            stroke={p.dark}
-            strokeWidth="1.1"
-            strokeLinecap="round"
-            opacity="0.35"
-          />
-          {/* Specular gloss */}
-          <path
-            d="M 6.2 -5 L 6.2 15"
-            fill="none"
-            stroke="#ffffff"
             strokeWidth="1.4"
-            strokeLinecap="round"
-            opacity="0.7"
           />
-          {/* Festive mini bow */}
-          <path
-            d="M 8 -2 C 2 -6 0 1 8 0 C 16 1 14 -6 8 -2 Z"
-            fill={p.accent}
-            stroke={p.dark}
-            strokeWidth="0.9"
-          />
-          <circle cx="8" cy="-1.5" r="1.8" fill={p.primary} />
-        </g>
-      )}
-
-      {type === "bauble" && (
-        <g>
-          {/* Gold crown cap */}
-          <rect
-            x="-5"
-            y="-15.5"
-            width="10"
-            height="4.5"
-            rx="1.2"
-            fill="#f5d36b"
-            stroke="#a87c1e"
-            strokeWidth="1.1"
-          />
-          {/* Sphere */}
-          <circle
-            cx="0"
-            cy="3"
-            r="15"
-            fill={p.primary}
-            stroke={p.dark}
-            strokeWidth="1.6"
-          />
-          {/* Decorative zig-zag band */}
-          <path
-            d="M -14.2 3 L -9 -1 L -4 5 L 1 -1 L 6 5 L 11 -1 L 14.2 3"
-            fill="none"
-            stroke={p.accent}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="-6" cy="-4.5" r="4" fill={p.highlight} opacity="0.65" />
-          <circle cx="-7.5" cy="-6" r="1.6" fill="#ffffff" opacity="0.85" />
-          <circle cx="6.5" cy="10.5" r="1.6" fill={p.accent} opacity="0.85" />
-          <circle cx="-5.5" cy="10.5" r="1.6" fill={p.accent} opacity="0.85" />
-        </g>
-      )}
-
-      {type === "gift" && (
-        <g>
-          {/* Ribbon bow */}
-          <path
-            d="M 0 -9.5 C -7 -17 -13 -11 -6 -8.5 C -3 -7.5 0 -8.5 0 -9.5 Z"
-            fill={p.accent}
-            stroke={p.dark}
-            strokeWidth="1"
-          />
-          <path
-            d="M 0 -9.5 C 7 -17 13 -11 6 -8.5 C 3 -7.5 0 -8.5 0 -9.5 Z"
-            fill={p.accent}
-            stroke={p.dark}
-            strokeWidth="1"
-          />
-          {/* Box body */}
-          <rect
-            x="-13"
-            y="-4"
-            width="26"
-            height="21"
-            rx="2.6"
-            fill={p.primary}
-            stroke={p.dark}
-            strokeWidth="1.6"
-          />
-          {/* Lid */}
-          <rect
-            x="-15"
-            y="-9.5"
-            width="30"
-            height="6.5"
-            rx="2"
+          <ellipse
+            cx="-6"
+            cy="-3"
+            rx="9.5"
+            ry="4.8"
+            transform="rotate(-22 -6 -3)"
             fill={p.highlight}
+            opacity="0.48"
+          />
+          {/* Front overlapping rice cake slice */}
+          <ellipse
+            cx="6"
+            cy="4"
+            rx="14"
+            ry="8.5"
+            transform="rotate(14 6 4)"
+            fill={p.primary}
             stroke={p.dark}
             strokeWidth="1.5"
           />
-          {/* Vertical & horizontal ribbons */}
-          <rect x="-2.6" y="-9.5" width="5.2" height="26.5" fill={p.accent} />
-          <rect x="-13" y="4.2" width="26" height="4.4" fill={p.accent} />
+          <ellipse
+            cx="5"
+            cy="2.2"
+            rx="10"
+            ry="4.6"
+            transform="rotate(14 5 2.2)"
+            fill={p.highlight}
+            opacity="0.58"
+          />
+          {/* Chewy sheen dot */}
+          <circle cx="0" cy="1" r="1.8" fill="#ffffff" opacity="0.72" />
         </g>
       )}
 
-      {type === "bell" && (
+      {type === "scallion" && (
         <g>
-          {/* Clapper */}
-          <circle cx="0" cy="16.5" r="3.8" fill={p.dark} />
-          {/* Bell dome */}
-          <path
-            d="M -14 13 C -11 6 -10 -12 0 -12 C 10 -12 11 6 14 13 Z"
-            fill={p.primary}
+          {/* 3 crisp chopped green onion rings */}
+          <g transform="translate(-8, 3)">
+            <ellipse cx="0" cy="0" rx="8.2" ry="6.2" fill="#2f854d" stroke="#1b542f" strokeWidth="1.3" />
+            <ellipse cx="0" cy="0" rx="5.1" ry="3.7" fill="#a8e3b9" />
+            <ellipse cx="0" cy="0" rx="2.4" ry="1.7" fill={p.accent} />
+          </g>
+          <g transform="translate(8, 2)">
+            <ellipse cx="0" cy="0" rx="8" ry="6" fill="#3a9c5c" stroke="#1b542f" strokeWidth="1.3" />
+            <ellipse cx="0" cy="0" rx="4.9" ry="3.5" fill="#bcebc9" />
+            <ellipse cx="0" cy="0" rx="2.3" ry="1.6" fill={p.accent} />
+          </g>
+          <g transform="translate(0, -6)">
+            <ellipse cx="0" cy="0" rx="8.6" ry="6.4" fill="#46ab69" stroke="#1d5932" strokeWidth="1.35" />
+            <ellipse cx="0" cy="0" rx="5.4" ry="3.8" fill="#d4f5dd" />
+            <ellipse cx="0" cy="0" rx="2.5" ry="1.8" fill={p.primary} />
+          </g>
+        </g>
+      )}
+
+      {type === "egg" && (
+        <g>
+          {/* Layered Korean diamond egg jidan slices */}
+          <polygon
+            points="-5,-13 10,-2 -5,9 -20,-2"
+            fill={color === "ivory" ? "#fff6d6" : p.primary}
             stroke={p.dark}
-            strokeWidth="1.6"
+            strokeWidth="1.3"
             strokeLinejoin="round"
           />
-          {/* Bottom rim */}
-          <rect
-            x="-15.5"
-            y="11"
-            width="31"
-            height="4.5"
-            rx="2.25"
-            fill={p.accent}
+          <polygon
+            points="6,-10 21,2 6,14 -9,2"
+            fill={color === "ivory" ? "#f7cb52" : p.highlight}
             stroke={p.dark}
-            strokeWidth="1.2"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
           />
-          {/* Shine */}
+          {/* Silky egg highlight stripe */}
           <path
-            d="M -5.5 -6 C -7 0 -7.5 6 -9 9.5"
-            fill="none"
-            stroke={p.highlight}
-            strokeWidth="2.6"
+            d="M 1 -4 L 12 2"
+            stroke="#fffdf2"
+            strokeWidth="2.2"
             strokeLinecap="round"
             opacity="0.72"
           />
-          {/* Mini top bow */}
-          <path
-            d="M 0 -12 C -5 -16 -9 -12 -4 -10 C -2 -9.2 0 -11 0 -12 Z"
-            fill="#d93848"
+          <polygon
+            points="-1,-4 5,1 -1,6 -7,1"
+            fill="#f7d56b"
+            opacity="0.55"
           />
-          <path
-            d="M 0 -12 C 5 -16 9 -12 4 -10 C 2 -9.2 0 -11 0 -12 Z"
-            fill="#d93848"
-          />
-          <circle cx="0" cy="-11.5" r="1.8" fill="#f7d060" />
         </g>
       )}
 
-      {type === "gingerbread" && (
+      {type === "mandu" && (
         <g>
-          {/* Arms & legs silhouette */}
-          <rect
-            x="-15.5"
-            y="-1.5"
-            width="31"
-            height="7"
-            rx="3.5"
-            fill="#c68642"
-            stroke="#7d4f20"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="-9.5"
-            y="6"
-            width="7.2"
-            height="13.5"
-            rx="3.6"
-            transform="rotate(14 -6 12)"
-            fill="#c68642"
-            stroke="#7d4f20"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="2.3"
-            y="6"
-            width="7.2"
-            height="13.5"
-            rx="3.6"
-            transform="rotate(-14 6 12)"
-            fill="#c68642"
-            stroke="#7d4f20"
-            strokeWidth="1.5"
-          />
-          {/* Torso */}
-          <ellipse
-            cx="0"
-            cy="5.5"
-            rx="8.5"
-            ry="9.5"
-            fill="#c68642"
-            stroke="#7d4f20"
-            strokeWidth="1.5"
-          />
-          {/* Head */}
-          <circle
-            cx="0"
-            cy="-7.5"
-            r="8.2"
-            fill="#c68642"
-            stroke="#7d4f20"
-            strokeWidth="1.5"
-          />
-          {/* Eyes & smile */}
-          <circle cx="-2.8" cy="-8.8" r="1.3" fill="#2d1908" />
-          <circle cx="2.8" cy="-8.8" r="1.3" fill="#2d1908" />
+          {/* Plump crescent Korean dumpling */}
           <path
-            d="M -3.2 -4.8 Q 0 -2.2 3.2 -4.8"
+            d="M -18 5 C -19 -11, 1 -18, 18 -6 C 21 5, 9 14, -4 13 C -12 12, -17 9, -18 5 Z"
+            fill={p.primary}
+            stroke={p.dark}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {/* Soft filling shadow */}
+          <path
+            d="M -11 5 C -8 10, 6 10, 12 3 C 5 4, -5 4, -11 5 Z"
+            fill="#c9a87c"
+            opacity="0.34"
+          />
+          {/* Scalloped pleated top crest */}
+          <path
+            d="M -16 1 Q -12 -6 -8 -2 Q -4 -10 2 -6 Q 6 -12 11 -7 Q 15 -10 17 -4"
             fill="none"
-            stroke="#fff7ed"
+            stroke={p.dark}
             strokeWidth="1.4"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          {/* Colored bowtie & buttons */}
+          {/* Warm sheen */}
+          <ellipse
+            cx="-2"
+            cy="-1"
+            rx="7"
+            ry="3.2"
+            transform="rotate(-12 -2 -1)"
+            fill="#ffffff"
+            opacity="0.55"
+          />
+        </g>
+      )}
+
+      {type === "seaweed" && (
+        <g>
+          {/* Crisscross roasted gim seaweed garnish pile */}
+          <rect x="-15" y="-6" width="28" height="4.8" rx="1.6" transform="rotate(-18 0 -3)" fill="#1d2b22" stroke="#0d1711" strokeWidth="1" />
+          <rect x="-14" y="1" width="30" height="4.6" rx="1.6" transform="rotate(14 0 3)" fill="#24382b" stroke="#0d1711" strokeWidth="1" />
+          <rect x="-12" y="-1" width="25" height="4.4" rx="1.6" transform="rotate(-48 0 1)" fill="#1a261e" stroke="#0d1711" strokeWidth="1" />
+          <rect x="-10" y="-4" width="23" height="4" rx="1.4" transform="rotate(38 1 -2)" fill="#294032" stroke="#0d1711" strokeWidth="0.9" />
+          {/* Subtle accent ribbon + toasted sesame seeds */}
+          <circle cx="-6" cy="-4" r="1.4" fill="#f5dfb0" />
+          <circle cx="5" cy="2" r="1.4" fill="#f5dfb0" />
+          <circle cx="1" cy="-6" r="1.2" fill="#f5dfb0" />
+          <circle cx="-2" cy="7" r="1.3" fill={p.primary} />
+        </g>
+      )}
+
+      {type === "beef" && (
+        <g>
+          {/* Braised tender beef yangji strips */}
           <path
-            d="M 0 -0.2 L -4.2 -2.2 L -4.2 1.8 Z M 0 -0.2 L 4.2 -2.2 L 4.2 1.8 Z"
-            fill={p.primary}
+            d="M -15 2 C -14 -5, -4 -9, 5 -7 C 13 -5, 16 1, 13 7 C 7 12, -10 11, -15 2 Z"
+            fill="#7a4427"
+            stroke="#472311"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
           />
-          <circle cx="0" cy="-0.2" r="1.2" fill={p.accent} />
-          <circle cx="0" cy="5.2" r="1.8" fill={p.primary} />
-          <circle cx="0" cy="9.8" r="1.8" fill={p.accent} />
+          <path
+            d="M -9 -2 C -2 -6, 6 -4, 11 0"
+            fill="none"
+            stroke="#a8673e"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            opacity="0.78"
+          />
+          <path
+            d="M -10 4 C -3 2, 4 3, 9 6"
+            fill="none"
+            stroke="#592e18"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
+          {/* Small glazed side piece */}
+          <ellipse
+            cx="6"
+            cy="-7"
+            rx="7"
+            ry="4"
+            transform="rotate(20 6 -7)"
+            fill="#8c502e"
+            stroke="#472311"
+            strokeWidth="1.2"
+          />
+          {/* Sesame seed highlights */}
+          <circle cx="-5" cy="-1" r="1.3" fill={p.accent} />
+          <circle cx="2" cy="4" r="1.3" fill={p.accent} />
+          <circle cx="7" cy="-7" r="1.1" fill="#f7e2b5" />
+        </g>
+      )}
+
+      {type === "chili" && (
+        <g>
+          {/* Vibrant sliced red chili rings + sil-gochu threads */}
+          <path
+            d="M -17 6 Q -6 -12 8 -6 Q 17 -2 15 8"
+            fill="none"
+            stroke="#d93232"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity="0.82"
+          />
+          <g transform="translate(-7, 1) rotate(-18)">
+            <ellipse cx="0" cy="0" rx="8.8" ry="6.2" fill={color === "ivory" ? "#d93b3b" : p.primary} stroke="#7a1818" strokeWidth="1.3" />
+            <ellipse cx="0" cy="0" rx="5.1" ry="3.2" fill="#ffd9c4" />
+            <circle cx="-1.8" cy="-0.4" r="1.1" fill="#fff2cc" />
+            <circle cx="1.8" cy="0.5" r="1.1" fill="#fff2cc" />
+          </g>
+          <g transform="translate(8, -1) rotate(20)">
+            <ellipse cx="0" cy="0" rx="8.4" ry="5.9" fill="#df4242" stroke="#7a1818" strokeWidth="1.3" />
+            <ellipse cx="0" cy="0" rx="4.9" ry="3" fill="#ffdfd0" />
+            <circle cx="-1.6" cy="0.3" r="1.1" fill="#fff2cc" />
+            <circle cx="1.7" cy="-0.4" r="1.1" fill="#fff2cc" />
+          </g>
         </g>
       )}
     </g>
@@ -364,8 +264,8 @@ export function OrnamentIcon({
   return (
     <svg
       width={size}
-      height={Math.round(size * 1.1)}
-      viewBox="-24 -28 48 54"
+      height={Math.round(size * 0.86)}
+      viewBox="-26 -22 52 44"
       className={className}
       aria-hidden="true"
     >

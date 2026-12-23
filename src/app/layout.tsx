@@ -17,9 +17,9 @@ const gowunDodum = Gowun_Dodum({
 });
 
 export const metadata: Metadata = {
-  title: "몽피아와 함께 키우는 크리스마스 트리",
+  title: "몽피아와 함께 끓이는 새해 떡국",
   description:
-    "따뜻한 글을 남기면 양말, 별, 지팡이 사탕 장식이 달리고, 글이 쌓일수록 끝없이 커지는 공용 크리스마스 트리입니다.",
+    "떡, 파, 계란, 만두 등 다양한 고명에 새해 인사를 담아 떡국에 넣어주세요. 고명이 쌓일수록 떡국이 커집니다.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

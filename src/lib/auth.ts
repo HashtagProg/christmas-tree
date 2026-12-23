@@ -1,5 +1,10 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "crypto";
-import type { OrnamentRecord, OrnamentView } from "@/types/ornament";
+import {
+  normalizeOrnamentColor,
+  normalizeOrnamentType,
+  type OrnamentRecord,
+  type OrnamentView,
+} from "@/types/ornament";
 
 export const ADMIN_COOKIE_NAME = "ct_admin_session";
 export const AUTHOR_COOKIE_NAME = "ct_author_token";
@@ -122,8 +127,8 @@ export function toOrnamentView(
     id: record.id,
     author: canRead ? record.author : null,
     message: canRead ? record.message : null,
-    type: record.type,
-    color: record.color,
+    type: normalizeOrnamentType(record.type),
+    color: normalizeOrnamentColor(record.color),
     slotIndex: record.slotIndex,
     jitterX: record.jitterX,
     jitterY: record.jitterY,

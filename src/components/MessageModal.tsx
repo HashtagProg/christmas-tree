@@ -74,7 +74,10 @@ export function MessageModal({
       <div className="relative w-full max-w-md rounded-3xl border border-amber-200/30 bg-[#fbf6ec] p-6 text-slate-800 shadow-2xl shadow-black/60 sm:p-7">
         <div
           className="absolute inset-x-8 top-0 h-1.5 rounded-b-full"
-          style={{ backgroundColor: palette.primary }}
+          style={{
+            backgroundColor:
+              ornament.color === "ivory" ? "#d4a442" : palette.primary,
+          }}
         />
 
         <button
@@ -86,12 +89,9 @@ export function MessageModal({
           <X className="h-5 w-5" />
         </button>
 
-        {/* Ornament illustration header */}
+        {/* Garnish illustration header */}
         <div className="mb-4 flex flex-col items-center text-center">
-          <div
-            className="mb-3 flex h-24 w-24 items-center justify-center rounded-full shadow-inner ring-1 ring-black/5"
-            style={{ backgroundColor: `${palette.primary}1a` }}
-          >
+          <div className="mb-3 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-b from-[#f7e7bf] to-[#dec189] shadow-inner ring-2 ring-[#e5dac6]">
             <OrnamentIcon
               type={ornament.type}
               color={ornament.color}
@@ -103,15 +103,18 @@ export function MessageModal({
             <span
               className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"
               style={{
-                backgroundColor: `${palette.primary}1f`,
-                color: palette.dark,
+                backgroundColor:
+                  ornament.color === "ivory"
+                    ? "rgba(212, 164, 66, 0.18)"
+                    : `${palette.primary}1f`,
+                color: ornament.color === "ivory" ? "#7a5812" : palette.dark,
               }}
             >
-              #{displayNumber}번째 {isLocked ? "비밀 " : ""}장식 · {meta.label}
+              #{displayNumber}번째 {isLocked ? "비밀 " : ""}고명 · {meta.label}
             </span>
             {ornament.isOwner && (
               <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-300/70">
-                내 장식
+                내 고명
               </span>
             )}
           </div>
@@ -127,10 +130,10 @@ export function MessageModal({
               className="text-base font-bold text-slate-800"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              비밀 장식이에요
+              비밀 고명이에요
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-              작성자 본인이나 로그인한 몽피아님만 내용을 볼 수 있어요.
+              고명을 넣은 본인이나 로그인한 몽피아님만 내용을 볼 수 있어요.
             </p>
           </div>
         ) : (
@@ -175,7 +178,7 @@ export function MessageModal({
                 <button
                   type="button"
                   onClick={onPrev}
-                  aria-label="이전 장식 보기"
+                  aria-label="이전 고명 보기"
                   className="rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:bg-amber-50 hover:text-slate-950"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -186,7 +189,7 @@ export function MessageModal({
                 <button
                   type="button"
                   onClick={onNext}
-                  aria-label="다음 장식 보기"
+                  aria-label="다음 고명 보기"
                   className="rounded-full border border-slate-300 bg-white p-2 text-slate-700 transition hover:bg-amber-50 hover:text-slate-950"
                 >
                   <ChevronRight className="h-4 w-4" />

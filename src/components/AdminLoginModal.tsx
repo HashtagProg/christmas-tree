@@ -98,7 +98,7 @@ export function AdminLoginModal({
               로그인
             </h2>
             <p className="text-xs text-slate-300">
-              모든 장식 내용을 확인하려면 로그인해 주세요.
+              모든 고명 내용을 확인하려면 로그인해 주세요.
             </p>
           </div>
         </div>

@@ -59,10 +59,10 @@ function validateOrnamentFields(body: Record<string, unknown>):
     };
   }
   if (!isValidOrnamentType(type)) {
-    return { ok: false, error: "올바른 장식물 종류를 선택해 주세요." };
+    return { ok: false, error: "올바른 고명 종류를 선택해 주세요." };
   }
   if (!isValidOrnamentColor(color)) {
-    return { ok: false, error: "올바른 장식물 색상을 선택해 주세요." };
+    return { ok: false, error: "올바른 고명 색상을 선택해 주세요." };
   }
 
   return { ok: true, author, message, type, color };
@@ -100,7 +100,7 @@ export async function GET(req: NextRequest) {
   } catch (err) {
     console.error("[GET /api/ornaments]", err);
     return NextResponse.json(
-      { error: "장식 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요." },
+      { error: "고명 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요." },
       { status: 500 }
     );
   }
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
     if (!allowed) {
       return NextResponse.json(
         {
-          error: "너무 빠르게 작성했어요! 1분 뒤에 다시 장식을 달아주세요.",
+          error: "너무 빠르게 넣었어요! 1분 뒤에 다시 고명을 넣어주세요.",
         },
         { status: 429 }
       );
@@ -185,7 +185,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[POST /api/ornaments]", err);
     return NextResponse.json(
-      { error: "장식을 다는 중 문제가 발생했어요. 다시 시도해 주세요." },
+      { error: "고명을 넣는 중 문제가 발생했어요. 다시 시도해 주세요." },
       { status: 500 }
     );
   }
@@ -206,7 +206,7 @@ export async function PATCH(req: NextRequest) {
     );
     if (!authorHash) {
       return NextResponse.json(
-        { error: "본인이 작성한 장식만 수정할 수 있어요." },
+        { error: "본인이 넣은 고명만 수정할 수 있어요." },
         { status: 403 }
       );
     }
@@ -224,7 +224,7 @@ export async function PATCH(req: NextRequest) {
     const id = typeof body.id === "string" ? body.id.trim() : "";
     if (!id) {
       return NextResponse.json(
-        { error: "수정할 장식 id가 필요해요." },
+        { error: "수정할 고명 id가 필요해요." },
         { status: 400 }
       );
     }
@@ -247,14 +247,14 @@ export async function PATCH(req: NextRequest) {
 
     if (result.status === "not_found") {
       return NextResponse.json(
-        { error: "해당 장식을 찾을 수 없어요." },
+        { error: "해당 고명을 찾을 수 없어요." },
         { status: 404 }
       );
     }
 
     if (result.status === "forbidden") {
       return NextResponse.json(
-        { error: "본인이 작성한 장식만 수정할 수 있어요." },
+        { error: "본인이 넣은 고명만 수정할 수 있어요." },
         { status: 403 }
       );
     }
@@ -270,7 +270,7 @@ export async function PATCH(req: NextRequest) {
   } catch (err) {
     console.error("[PATCH /api/ornaments]", err);
     return NextResponse.json(
-      { error: "장식을 수정하는 중 문제가 발생했어요. 다시 시도해 주세요." },
+      { error: "고명을 수정하는 중 문제가 발생했어요. 다시 시도해 주세요." },
       { status: 500 }
     );
   }
@@ -296,7 +296,7 @@ export async function DELETE(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("id")?.trim();
   if (!id) {
     return NextResponse.json(
-      { error: "삭제할 장식 id가 필요합니다." },
+      { error: "삭제할 고명 id가 필요합니다." },
       { status: 400 }
     );
   }
@@ -305,7 +305,7 @@ export async function DELETE(req: NextRequest) {
     const removed = await deleteOrnament(id);
     if (!removed) {
       return NextResponse.json(
-        { error: "해당 장식을 찾을 수 없습니다." },
+        { error: "해당 고명을 찾을 수 없습니다." },
         { status: 404 }
       );
     }
@@ -313,7 +313,7 @@ export async function DELETE(req: NextRequest) {
   } catch (err) {
     console.error("[DELETE /api/ornaments]", err);
     return NextResponse.json(
-      { error: "장식을 삭제하는 중 문제가 발생했어요." },
+      { error: "고명을 삭제하는 중 문제가 발생했어요." },
       { status: 500 }
     );
   }

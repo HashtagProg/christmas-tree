@@ -38,10 +38,10 @@ export function WriteModal({
   const isEditing = Boolean(editingOrnament);
 
   const [type, setType] = useState<OrnamentType>(
-    editingOrnament?.type ?? "stocking"
+    editingOrnament?.type ?? "tteok"
   );
   const [color, setColor] = useState<OrnamentColor>(
-    editingOrnament?.color ?? "crimson"
+    editingOrnament?.color ?? "ivory"
   );
   const [author, setAuthor] = useState(editingOrnament?.author ?? "");
   const [message, setMessage] = useState(editingOrnament?.message ?? "");
@@ -78,7 +78,7 @@ export function WriteModal({
       return;
     }
     if (!trimmedMessage) {
-      setError("트리에 남길 메시지를 입력해 주세요.");
+      setError("떡국에 담을 새해 메시지를 입력해 주세요.");
       return;
     }
 
@@ -113,8 +113,8 @@ export function WriteModal({
         setError(
           data.error ||
             (isEditing
-              ? "장식을 수정하지 못했어요. 다시 시도해 주세요."
-              : "장식을 달지 못했어요. 다시 시도해 주세요.")
+              ? "고명을 수정하지 못했어요. 다시 시도해 주세요."
+              : "고명을 넣지 못했어요. 다시 시도해 주세요.")
         );
         return;
       }
@@ -144,7 +144,7 @@ export function WriteModal({
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
     >
-      <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-amber-200/25 bg-[#0c1d38]/95 p-5 shadow-2xl shadow-black/60 sm:p-6">
+      <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-amber-200/25 bg-[#121c33]/95 p-5 shadow-2xl shadow-black/60 sm:p-6">
         <button
           type="button"
           onClick={onClose}
@@ -161,18 +161,18 @@ export function WriteModal({
             className="text-xl font-bold text-amber-100"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            {isEditing ? "내 장식 수정하기" : "트리에 장식 달기"}
+            {isEditing ? "내 고명 수정하기" : "떡국에 고명 넣기"}
           </h2>
           <p className="mt-1 text-sm text-slate-300">
             {isEditing
-              ? "원하는 모양, 색상, 메시지를 자유롭게 수정할 수 있어요."
-              : "작성한 글은 비밀로 보관되며 본인과 몽피아님만 볼 수 있어요."}
+              ? "원하는 고명 모양, 빛깔, 새해 인사를 수정할 수 있어요."
+              : "넣은 고명 속 메시지는 비밀로 보관되며 본인과 몽피아님만 볼 수 있어요."}
           </p>
         </div>
 
-        {/* Live preview */}
-        <div className="mb-5 flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-emerald-950/70 ring-1 ring-amber-200/20">
+        {/* Live preview floating in warm broth */}
+        <div className="mb-5 flex items-center gap-4 rounded-2xl border border-amber-200/15 bg-slate-950/40 px-4 py-3">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#f5e3b8] to-[#d6b77c] shadow-inner ring-2 ring-[#ebe2d1]/60">
             <OrnamentIcon type={type} color={color} size={56} />
           </div>
           <div className="min-w-0 flex-1">
@@ -196,7 +196,7 @@ export function WriteModal({
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <span className="mb-2 block text-xs font-semibold text-slate-300">
-              장식물 모양
+              고명 선택
             </span>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
               {ORNAMENT_TYPES.map((item) => {
@@ -212,7 +212,7 @@ export function WriteModal({
                         : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:bg-white/10"
                     }`}
                   >
-                    <OrnamentIcon type={item} color={color} size={28} />
+                    <OrnamentIcon type={item} color={color} size={30} />
                     <span className="truncate whitespace-nowrap">
                       {ORNAMENT_META[item].label}
                     </span>
@@ -224,7 +224,7 @@ export function WriteModal({
 
           <div>
             <span className="mb-2 block text-xs font-semibold text-slate-300">
-              색상
+              빛깔
             </span>
             <div className="flex flex-wrap gap-2.5">
               {ORNAMENT_COLORS.map((c) => {
@@ -246,7 +246,12 @@ export function WriteModal({
                     style={{ backgroundColor: palette.primary }}
                   >
                     {active && (
-                      <span className="h-2.5 w-2.5 rounded-full bg-white shadow" />
+                      <span
+                        className="h-2.5 w-2.5 rounded-full shadow"
+                        style={{
+                          backgroundColor: c === "ivory" ? "#a67517" : "#ffffff",
+                        }}
+                      />
                     )}
                   </button>
                 );
@@ -272,7 +277,7 @@ export function WriteModal({
               maxLength={MAX_AUTHOR}
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              placeholder="예: 산타의 친구"
+              placeholder="예: 복을 나누는 친구"
               className="w-full rounded-xl border border-white/15 bg-slate-950/55 px-3.5 py-2.5 text-sm text-white placeholder-slate-400/70 outline-none transition focus:border-amber-300/70 focus:ring-2 focus:ring-amber-300/20"
             />
           </div>
@@ -283,7 +288,7 @@ export function WriteModal({
                 htmlFor="ornament-message"
                 className="text-xs font-semibold text-slate-300"
               >
-                남길 글
+                담을 새해 인사
               </label>
               <span className="text-[11px] text-slate-400">
                 {message.length}/{MAX_MESSAGE}
@@ -295,7 +300,7 @@ export function WriteModal({
               maxLength={MAX_MESSAGE}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="몽피아에게 전하고 싶은 따뜻한 크리스마스 인사를 적어주세요."
+              placeholder="몽피아에게 전하고 싶은 따뜻한 새해 덕담을 적어주세요."
               className="w-full resize-none rounded-xl border border-white/15 bg-slate-950/55 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-slate-400/70 outline-none transition focus:border-amber-300/70 focus:ring-2 focus:ring-amber-300/20"
             />
           </div>
@@ -323,7 +328,7 @@ export function WriteModal({
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  {isEditing ? "저장 중..." : "다는 중..."}
+                  {isEditing ? "저장 중..." : "넣는 중..."}
                 </>
               ) : isEditing ? (
                 <>
@@ -333,7 +338,7 @@ export function WriteModal({
               ) : (
                 <>
                   <Sparkles className="h-4 w-4" />
-                  트리에 달기
+                  떡국에 넣기
                 </>
               )}
             </button>

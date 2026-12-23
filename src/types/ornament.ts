@@ -1,19 +1,19 @@
 export type OrnamentType =
-  | "stocking"
-  | "star"
-  | "candy-cane"
-  | "bauble"
-  | "gift"
-  | "bell"
-  | "gingerbread";
+  | "tteok"
+  | "scallion"
+  | "egg"
+  | "mandu"
+  | "seaweed"
+  | "beef"
+  | "chili";
 
 export type OrnamentColor =
-  | "crimson"
+  | "ivory"
   | "gold"
   | "emerald"
-  | "royal"
+  | "crimson"
   | "rose"
-  | "ivory";
+  | "royal";
 
 export type StorageMode = "blob" | "redis" | "local" | "unconfigured";
 
@@ -33,15 +33,15 @@ export interface ColorPaletteItem {
 }
 
 /**
- * Server-side stored ornament record.
+ * Server-side stored garnish record.
  * NEVER send authorTokenHash to the client.
  */
 export interface OrnamentRecord {
   id: string;
   author: string;
   message: string;
-  type: OrnamentType;
-  color: OrnamentColor;
+  type: OrnamentType | string;
+  color: OrnamentColor | string;
   slotIndex: number;
   jitterX: number;
   jitterY: number;
@@ -90,117 +90,126 @@ export interface UpdateOrnamentInput {
 }
 
 export const ORNAMENT_TYPES: OrnamentType[] = [
-  "stocking",
-  "star",
-  "candy-cane",
-  "bauble",
-  "gift",
-  "bell",
-  "gingerbread",
+  "tteok",
+  "scallion",
+  "egg",
+  "mandu",
+  "seaweed",
+  "beef",
+  "chili",
 ];
 
 export const ORNAMENT_COLORS: OrnamentColor[] = [
-  "crimson",
+  "ivory",
   "gold",
   "emerald",
-  "royal",
+  "crimson",
   "rose",
-  "ivory",
+  "royal",
 ];
 
 export const ORNAMENT_META: Record<OrnamentType, OrnamentMetaItem> = {
-  stocking: {
-    type: "stocking",
-    label: "양말",
-    description: "소원을 담는 포근한 양말",
+  tteok: {
+    type: "tteok",
+    label: "떡",
+    description: "쫄깃하고 담백한 가래떡",
   },
-  star: {
-    type: "star",
-    label: "별",
-    description: "밤하늘처럼 반짝이는 별",
+  scallion: {
+    type: "scallion",
+    label: "파",
+    description: "향긋하게 송송 썬 대파",
   },
-  "candy-cane": {
-    type: "candy-cane",
-    label: "지팡이 사탕",
-    description: "달콤한 줄무늬 막대 사탕",
+  egg: {
+    type: "egg",
+    label: "계란",
+    description: "고소한 황금빛 계란 지단",
   },
-  bauble: {
-    type: "bauble",
-    label: "오너먼트 볼",
-    description: "반짝이는 크리스마스 구슬",
+  mandu: {
+    type: "mandu",
+    label: "만두",
+    description: "속이 꽉 찬 통통한 왕만두",
   },
-  gift: {
-    type: "gift",
-    label: "선물 상자",
-    description: "리본을 묶은 깜짝 선물",
+  seaweed: {
+    type: "seaweed",
+    label: "김",
+    description: "바삭하고 고소한 구운 김 가루",
   },
-  bell: {
-    type: "bell",
-    label: "황금 종",
-    description: "기쁜 소식을 알리는 종",
+  beef: {
+    type: "beef",
+    label: "소고기",
+    description: "진한 풍미를 더하는 양지 소고기",
   },
-  gingerbread: {
-    type: "gingerbread",
-    label: "진저브레드",
-    description: "귀여운 쿠키 인형 장식",
+  chili: {
+    type: "chili",
+    label: "홍고추",
+    description: "새해 복을 부르는 붉은 홍고추",
   },
 };
 
 export const COLOR_PALETTE: Record<OrnamentColor, ColorPaletteItem> = {
-  crimson: {
-    id: "crimson",
-    label: "크림슨 레드",
-    primary: "#d93848",
-    dark: "#921b28",
-    accent: "#f7d060",
-    highlight: "#ff8c96",
+  ivory: {
+    id: "ivory",
+    label: "백옥",
+    primary: "#f7f1e3",
+    dark: "#a8987b",
+    accent: "#fffcf5",
+    highlight: "#ffffff",
   },
   gold: {
     id: "gold",
-    label: "골드",
-    primary: "#f2b830",
-    dark: "#b07410",
-    accent: "#fff3c4",
-    highlight: "#ffe48a",
+    label: "황금",
+    primary: "#f2c14e",
+    dark: "#a67517",
+    accent: "#fff5d1",
+    highlight: "#ffe89e",
   },
   emerald: {
     id: "emerald",
-    label: "에메랄드",
-    primary: "#1fa173",
-    dark: "#0e5e43",
-    accent: "#f5d36b",
-    highlight: "#6fe0b6",
+    label: "비취",
+    primary: "#439962",
+    dark: "#1f5934",
+    accent: "#c5ebd1",
+    highlight: "#84cc9e",
   },
-  royal: {
-    id: "royal",
-    label: "로얄 블루",
-    primary: "#3674d9",
-    dark: "#1d428a",
-    accent: "#e5f0ff",
-    highlight: "#89b7ff",
+  crimson: {
+    id: "crimson",
+    label: "홍매",
+    primary: "#d64545",
+    dark: "#8a1e1e",
+    accent: "#ffd9c9",
+    highlight: "#f28585",
   },
   rose: {
     id: "rose",
-    label: "로즈 핑크",
-    primary: "#e06299",
-    dark: "#9c305e",
-    accent: "#ffe6a8",
-    highlight: "#ffa6cd",
+    label: "연분홍",
+    primary: "#e685a3",
+    dark: "#99415e",
+    accent: "#fff0f4",
+    highlight: "#ffbfd3",
   },
-  ivory: {
-    id: "ivory",
-    label: "스노우 아이보리",
-    primary: "#f2ece1",
-    dark: "#bfb29c",
-    accent: "#d93848",
-    highlight: "#ffffff",
+  royal: {
+    id: "royal",
+    label: "청자",
+    primary: "#5b89a6",
+    dark: "#2d5169",
+    accent: "#d9ecf7",
+    highlight: "#9fc6de",
   },
+};
+
+const LEGACY_TYPE_MAP: Record<string, OrnamentType> = {
+  stocking: "tteok",
+  star: "egg",
+  "candy-cane": "scallion",
+  bauble: "mandu",
+  gift: "seaweed",
+  bell: "beef",
+  gingerbread: "chili",
 };
 
 export function isValidOrnamentType(value: unknown): value is OrnamentType {
   return (
-    typeof value === "string" &&
-    ORNAMENT_TYPES.includes(value as OrnamentType)
+    typeof value === "string" && ORNAMENT_TYPES.includes(value as OrnamentType)
   );
 }
 
@@ -209,4 +218,17 @@ export function isValidOrnamentColor(value: unknown): value is OrnamentColor {
     typeof value === "string" &&
     ORNAMENT_COLORS.includes(value as OrnamentColor)
   );
+}
+
+export function normalizeOrnamentType(value: unknown): OrnamentType {
+  if (isValidOrnamentType(value)) return value;
+  if (typeof value === "string" && value in LEGACY_TYPE_MAP) {
+    return LEGACY_TYPE_MAP[value];
+  }
+  return "tteok";
+}
+
+export function normalizeOrnamentColor(value: unknown): OrnamentColor {
+  if (isValidOrnamentColor(value)) return value;
+  return "ivory";
 }

@@ -9,16 +9,16 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Soup,
   Sparkles,
-  Trees,
   X,
 } from "lucide-react";
-import { getTreeMetrics } from "@/lib/treeGeometry";
+import { getBowlMetrics } from "@/lib/bowlGeometry";
 import type { OrnamentView, StorageMode } from "@/types/ornament";
 import { AdminLoginModal } from "./AdminLoginModal";
-import { ChristmasTree } from "./ChristmasTree";
 import { MessageModal } from "./MessageModal";
 import { Snowfall } from "./Snowfall";
+import { TteokgukBowl } from "./TteokgukBowl";
 import { WriteModal } from "./WriteModal";
 
 interface TreeAppProps {
@@ -47,17 +47,17 @@ export function TreeApp({
   const [zoomMode, setZoomMode] = useState<"normal" | "fit">("normal");
   const [refreshing, setRefreshing] = useState(false);
   const [newlyAddedId, setNewlyAddedId] = useState<string | null>(null);
-  const [recentGrowthTierIndex, setRecentGrowthTierIndex] = useState<
-    number | null
-  >(null);
+  const [recentGrowthLevel, setRecentGrowthLevel] = useState<number | null>(
+    null
+  );
   const [toast, setToast] = useState<string | null>(null);
 
-  const prevTierCountRef = useRef<number>(
-    getTreeMetrics(initialOrnaments).tierCount
+  const prevRingCountRef = useRef<number>(
+    getBowlMetrics(initialOrnaments).ringCount
   );
   const lastMoonTapRef = useRef<number>(0);
 
-  const metrics = useMemo(() => getTreeMetrics(ornaments), [ornaments]);
+  const metrics = useMemo(() => getBowlMetrics(ornaments), [ornaments]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -78,13 +78,13 @@ export function TreeApp({
       };
       if (Array.isArray(data.ornaments)) {
         setOrnaments(data.ornaments);
-        const nextTiers = getTreeMetrics(data.ornaments).tierCount;
-        if (nextTiers > prevTierCountRef.current) {
-          setRecentGrowthTierIndex(nextTiers - 1);
-          prevTierCountRef.current = nextTiers;
-          window.setTimeout(() => setRecentGrowthTierIndex(null), 1800);
+        const nextRings = getBowlMetrics(data.ornaments).ringCount;
+        if (nextRings > prevRingCountRef.current) {
+          setRecentGrowthLevel(nextRings);
+          prevRingCountRef.current = nextRings;
+          window.setTimeout(() => setRecentGrowthLevel(null), 1800);
         } else {
-          prevTierCountRef.current = nextTiers;
+          prevRingCountRef.current = nextRings;
         }
       }
       if (data.storageMode) setStorageMode(data.storageMode);
@@ -107,17 +107,17 @@ export function TreeApp({
     (ornament: OrnamentView) => {
       setOrnaments((prev) => {
         const next = [...prev, ornament];
-        const prevTiers = prevTierCountRef.current;
-        const nextMetrics = getTreeMetrics(next);
-        if (nextMetrics.tierCount > prevTiers) {
-          prevTierCountRef.current = nextMetrics.tierCount;
-          setRecentGrowthTierIndex(nextMetrics.tierCount - 1);
+        const prevRings = prevRingCountRef.current;
+        const nextMetrics = getBowlMetrics(next);
+        if (nextMetrics.ringCount > prevRings) {
+          prevRingCountRef.current = nextMetrics.ringCount;
+          setRecentGrowthLevel(nextMetrics.ringCount);
           showToast(
-            `트리가 ${nextMetrics.growthLabel}로 자랐어요! 새 가지가 펼쳐졌습니다.`
+            `떡국이 ${nextMetrics.growthLabel}으로 커졌어요! 더 많은 고명을 넣을 수 있어요.`
           );
-          window.setTimeout(() => setRecentGrowthTierIndex(null), 2000);
+          window.setTimeout(() => setRecentGrowthLevel(null), 2000);
         } else {
-          showToast("트리에 소중한 비밀 장식이 달렸어요!");
+          showToast("떡국에 따뜻한 비밀 고명을 퐁당 넣었어요!");
         }
         return next;
       });
@@ -134,7 +134,7 @@ export function TreeApp({
       setOrnaments((prev) =>
         prev.map((item) => (item.id === updated.id ? updated : item))
       );
-      showToast("내 장식을 수정했어요!");
+      showToast("내 고명을 수정했어요!");
     },
     [showToast]
   );
@@ -163,7 +163,7 @@ export function TreeApp({
 
   const handleLoginSuccess = useCallback(() => {
     setIsAdmin(true);
-    showToast("몽피아님, 환영해요! 이제 모든 장식 내용을 볼 수 있어요.");
+    showToast("몽피아님, 환영해요! 이제 모든 고명 내용을 볼 수 있어요.");
     void syncOrnaments(false);
   }, [showToast, syncOrnaments]);
 
@@ -188,7 +188,6 @@ export function TreeApp({
 
   const selectedOrnament = selectedIndex >= 0 ? ornaments[selectedIndex] : null;
 
-  // Cycle only through readable ornaments (all when admin, owned ones for visitors)
   const readableOrnaments = useMemo(
     () => ornaments.filter((o) => o.canRead),
     [ornaments]
@@ -254,11 +253,11 @@ export function TreeApp({
       />
 
       {/* Floating top HUD */}
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-[#071327]/72 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-30 border-b border-amber-100/10 bg-[#0d1629]/75 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-300/30">
-              <Trees className="h-5 w-5" />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-200 ring-1 ring-amber-200/35">
+              <Soup className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -266,7 +265,7 @@ export function TreeApp({
                   className="truncate text-base font-bold text-amber-100 sm:text-lg"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  몽피아와 함께 키우는 크리스마스 트리
+                  몽피아와 함께 끓이는 새해 떡국
                 </h1>
                 <span className="hidden rounded-full border border-amber-300/30 bg-amber-300/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200 sm:inline-flex">
                   {metrics.growthLabel}
@@ -275,19 +274,19 @@ export function TreeApp({
 
               <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-300">
                 <span>
-                  장식 <strong className="text-amber-200">{ornaments.length}</strong>개
+                  고명 <strong className="text-amber-200">{ornaments.length}</strong>개
                 </span>
                 <span className="text-slate-500">·</span>
                 <span>
-                  다음 성장까지{" "}
-                  <strong className="text-emerald-300">
+                  그릇 커짐까지{" "}
+                  <strong className="text-amber-300">
                     {metrics.remainingUntilGrowth}
                   </strong>
                   개
                 </span>
                 <div className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-white/10 sm:block">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-300 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-amber-200 to-amber-400 transition-all duration-500"
                     style={{ width: `${metrics.progressPercent}%` }}
                   />
                 </div>
@@ -296,7 +295,6 @@ export function TreeApp({
           </div>
 
           <div className="flex items-center gap-1.5">
-            {/* Shown strictly after logging in */}
             {isAdmin && (
               <div className="mr-1 inline-flex items-center gap-1.5 rounded-xl border border-amber-300/35 bg-amber-300/15 px-2.5 py-1.5 text-xs font-semibold text-amber-100">
                 <span>몽피아</span>
@@ -318,7 +316,7 @@ export function TreeApp({
                 setSearchOpen((prev) => !prev);
                 if (searchOpen) setSearchQuery("");
               }}
-              aria-label="장식 검색"
+              aria-label="고명 검색"
               className={`rounded-xl border p-2 text-xs transition ${
                 searchOpen
                   ? "border-amber-300/50 bg-amber-300/20 text-amber-100"
@@ -366,7 +364,7 @@ export function TreeApp({
         </div>
 
         {searchOpen && (
-          <div className="border-t border-white/10 bg-[#071327]/90 px-3 py-2 sm:px-5">
+          <div className="border-t border-white/10 bg-[#0d1629]/90 px-3 py-2 sm:px-5">
             <div className="mx-auto flex max-w-5xl items-center gap-2">
               <Search className="h-4 w-4 shrink-0 text-amber-200/80" />
               <input
@@ -375,8 +373,8 @@ export function TreeApp({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
                   isAdmin
-                    ? "닉네임, 글 내용, 장식 이름(양말, 별...)으로 찾기"
-                    : "장식 이름(양말, 별...) 또는 내 장식 내용으로 찾기"
+                    ? "닉네임, 글 내용, 고명 이름(떡, 파, 계란, 만두...)으로 찾기"
+                    : "고명 이름(떡, 파, 계란, 만두...) 또는 내 고명 내용으로 찾기"
                 }
                 autoFocus
                 className="w-full bg-transparent text-sm text-white placeholder-slate-400 outline-none"
@@ -396,7 +394,6 @@ export function TreeApp({
         )}
       </header>
 
-      {/* Unconfigured Vercel storage notice */}
       {storageMode === "unconfigured" && (
         <div className="relative z-20 mx-auto max-w-xl px-4 pt-24">
           <div className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-amber-500/15 px-4 py-3 text-xs leading-relaxed text-amber-100 backdrop-blur-sm">
@@ -405,39 +402,37 @@ export function TreeApp({
               Vercel 환경에 저장소가 아직 연결되지 않았어요. Vercel 대시보드 →{" "}
               <strong>Storage</strong> 탭에서{" "}
               <strong>Vercel Blob (또는 Upstash Redis)</strong>을 연결하고
-              재배포하면 모든 방문자가 함께 트리를 꾸밀 수 있습니다.
+              재배포하면 모두가 함께 떡국을 끓일 수 있습니다.
             </p>
           </div>
         </div>
       )}
 
-      {/* Celebration / feedback toast */}
       {toast && (
         <div
           role="status"
-          className="toast-enter fixed left-1/2 top-20 z-40 flex max-w-[92vw] items-center gap-2 rounded-full border border-amber-200/40 bg-[#0d2240]/95 px-4 py-2.5 text-sm font-medium text-amber-100 shadow-xl shadow-black/40 backdrop-blur-md"
+          className="toast-enter fixed left-1/2 top-20 z-40 flex max-w-[92vw] items-center gap-2 rounded-full border border-amber-200/40 bg-[#14203b]/95 px-4 py-2.5 text-sm font-medium text-amber-100 shadow-xl shadow-black/40 backdrop-blur-md"
         >
           <Sparkles className="h-4 w-4 shrink-0 text-amber-300" />
           <span className="truncate">{toast}</span>
         </div>
       )}
 
-      {/* Main interactive tree */}
       <main>
-        <ChristmasTree
+        <TteokgukBowl
           ornaments={ornaments}
           zoomMode={zoomMode}
           searchQuery={searchQuery}
           newlyAddedId={newlyAddedId}
-          recentGrowthTierIndex={recentGrowthTierIndex}
+          recentGrowthLevel={recentGrowthLevel}
           onSelectOrnament={(item) => setSelectedId(item.id)}
           onClickEmptySlot={handleOpenCreate}
         />
 
         {ornaments.length === 0 && (
           <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center px-4">
-            <p className="rounded-full border border-white/15 bg-[#091830]/80 px-4 py-2 text-center text-xs text-slate-200 backdrop-blur-md sm:text-sm">
-              아직 비어 있는 아기 트리예요! 반짝이는 빈 자리나 아래 버튼을 눌러 첫 비밀 장식을 달아주세요.
+            <p className="rounded-full border border-white/15 bg-[#0e172a]/80 px-4 py-2 text-center text-xs text-slate-200 backdrop-blur-md sm:text-sm">
+              아직 국물만 보글보글 끓고 있어요! 빈 자리나 아래 버튼을 눌러 첫 고명을 넣어주세요.
             </p>
           </div>
         )}
@@ -449,19 +444,23 @@ export function TreeApp({
         </div>
       )}
 
-      {/* Floating primary CTA */}
       <button
         type="button"
         onClick={handleOpenCreate}
         className="fixed bottom-6 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-[0_8px_30px_rgba(245,197,66,0.42)] transition hover:scale-[1.03] hover:brightness-105 active:scale-[0.98] sm:bottom-7 sm:right-7 sm:px-6 sm:text-base"
       >
         <Plus className="h-5 w-5 stroke-[2.5]" />
-        장식 달기
+        고명 넣기
       </button>
 
-      {/* Modals */}
       <WriteModal
-        key={editingOrnament ? `edit-${editingOrnament.id}` : writeOpen ? "create-open" : "create-closed"}
+        key={
+          editingOrnament
+            ? `edit-${editingOrnament.id}`
+            : writeOpen
+              ? "create-open"
+              : "create-closed"
+        }
         open={writeOpen}
         editingOrnament={editingOrnament}
         onClose={handleCloseWrite}
