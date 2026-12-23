@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-deep: #060e1f;
+  --bg-mid: #0c1b36;
+  --bg-horizon: #163156;
+  --gold: #f5d36b;
+  --gold-soft: #ffeaa7;
+  --snow: #f8fafc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-gowun-dodum), var(--font-noto-sans-kr), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--snow);
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(45, 92, 158, 0.35), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 85% 25%, rgba(245, 211, 107, 0.08), transparent 60%),
+    linear-gradient(180deg, #050b18 0%, #0a1730 42%, #132a4a 82%, #1a365c 100%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.8);
+  }
+  85% {
+    opacity: var(--flake-opacity, 0.8);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 32px), 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes star-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 115, 0.75))
+      drop-shadow(0 0 24px rgba(245, 180, 50, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 238, 155, 0.95))
+      drop-shadow(0 0 38px rgba(245, 195, 70, 0.68));
+  }
+}
+
+@keyframes ornament-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+  55% {
+    transform: rotate(-7deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ornament-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) translateY(-14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tier-glow {
+  0% {
+    opacity: 0;
+    filter: brightness(1.75) drop-shadow(0 0 22px rgba(255, 232, 133, 0.75));
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.3) drop-shadow(0 0 18px rgba(125, 235, 175, 0.5));
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes match-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.snow-flake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.twinkle-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.crown-star-glow {
+  animation: star-pulse 2.8s ease-in-out infinite;
+}
+
+.ornament-swing-target {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+  transition: filter 0.2s ease;
+}
+
+.ornament-node:hover .ornament-swing-target,
+.ornament-node:focus-visible .ornament-swing-target {
+  animation: ornament-swing 1.15s ease-in-out;
+  filter: drop-shadow(0 0 10px rgba(255, 234, 160, 0.85));
+}
+
+.ornament-pop-in {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+  animation: ornament-pop 0.65s cubic-bezier(0.22, 1.35, 0.42, 1) both;
+}
+
+.tier-grow-in {
+  animation: tier-glow 1.25s ease-out both;
+}
+
+.match-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: match-ring 1.3s ease-in-out infinite;
+}
+
+.toast-enter {
+  animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-flake,
+  .twinkle-dot,
+  .crown-star-glow,
+  .ornament-pop-in,
+  .tier-grow-in,
+  .match-ring,
+  .toast-enter {
+    animation: none !important;
+  }
+
+  .ornament-node:hover .ornament-swing-target,
+  .ornament-node:focus-visible .ornament-swing-target {
+    animation: none !important;
+  }
 }
