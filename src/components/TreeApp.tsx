@@ -268,18 +268,114 @@ export function TreeApp({
     <div className="relative min-h-screen w-full overflow-x-clip">
       <NewYearSunrise />
 
-      {/* Right-sky Moon (no visible hint — double-click / double-tap opens login) */}
+      {/* Right-sky Full Moon with Moon Rabbit pounding rice-cake mortar (double-click / double-tap opens login) */}
       <div
         role="presentation"
         onDoubleClick={handleMoonActivate}
         onPointerUp={(e) => handleMoonPointerUp(e.pointerType)}
-        className="fixed right-[5%] top-[74px] z-20 h-20 w-20 cursor-default select-none rounded-full sm:right-[7%] sm:top-[84px] sm:h-28 sm:w-28"
+        className="fixed right-[5%] top-[76px] z-20 h-24 w-24 cursor-default select-none rounded-full sm:right-[6.5%] sm:top-[84px] sm:h-32 sm:w-32"
         style={{
-          background:
-            "radial-gradient(circle at 38% 36%, #fffef5 0%, #f5ebd1 52%, rgba(245, 235, 209, 0.16) 74%, transparent 100%)",
-          boxShadow: "0 0 56px 18px rgba(255, 244, 214, 0.2)",
+          filter:
+            "drop-shadow(0 0 18px rgba(255, 244, 210, 0.5)) drop-shadow(0 0 42px rgba(255, 232, 175, 0.28))",
         }}
-      />
+      >
+        <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
+          <defs>
+            <radialGradient id="moonSurface" cx="42%" cy="36%" r="64%">
+              <stop offset="0%" stopColor="#fffef8" />
+              <stop offset="56%" stopColor="#f8edd2" />
+              <stop offset="100%" stopColor="#e5cfa0" />
+            </radialGradient>
+            <clipPath id="moonClip">
+              <circle cx="60" cy="60" r="54" />
+            </clipPath>
+          </defs>
+
+          {/* Full Moon disc */}
+          <circle cx="60" cy="60" r="54" fill="url(#moonSurface)" />
+
+          {/* Traditional moon craters & shadow texture */}
+          <g clipPath="url(#moonClip)" fill="#d8bf8c" opacity="0.28">
+            <circle cx="28" cy="36" r="14" />
+            <circle cx="90" cy="88" r="16" />
+            <circle cx="48" cy="24" r="7" />
+          </g>
+
+          {/* Moon Rabbit pounding rice-cake mortar (달토끼 절구질) */}
+          <g clipPath="url(#moonClip)" fill="#8c6d42" opacity="0.72">
+            {/* Ground ridge arc */}
+            <path d="M 8 92 Q 60 80, 112 94 L 116 116 L 4 116 Z" opacity="0.65" />
+
+            {/* Soft pounded rice cake mound inside mortar */}
+            <g className="tteok-squish">
+              <ellipse cx="42" cy="67" rx="10.5" ry="5.5" fill="#fffaf0" opacity="0.92" />
+            </g>
+
+            {/* Hourglass-shaped Korean wooden mortar (절구통) */}
+            <path
+              d="M 28 66 L 56 66 C 54 74, 49 77, 49 80 C 49 83, 55 87, 56 94 L 28 94 C 29 87, 35 83, 35 80 C 35 77, 30 74, 28 66 Z"
+              stroke="#6e532e"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+            <rect x="26.5" y="64" width="31" height="4.2" rx="2" fill="#7a5d36" />
+
+            {/* Animated pestle + front paws */}
+            <g className="rabbit-pound">
+              {/* Wooden pestle (절구공이) held diagonally into the mortar */}
+              <path
+                d="M 41 66 L 69 40 L 74 44 L 46 70 C 43 72, 39 69, 41 66 Z"
+                fill="#70532c"
+              />
+              {/* Rabbit front paws gripping the pestle */}
+              <ellipse cx="64" cy="54" rx="5.5" ry="3.2" transform="rotate(-38 64 54)" />
+              <ellipse cx="67" cy="58" rx="5.2" ry="3" transform="rotate(-24 67 58)" />
+              {/* Rabbit forelimbs connecting torso to paws */}
+              <path d="M 73 66 Q 68 62, 65 56" stroke="#8c6d42" strokeWidth="6" strokeLinecap="round" fill="none" />
+            </g>
+
+            {/* Seated plump Moon Rabbit body */}
+            <ellipse cx="79" cy="76" rx="13" ry="15" transform="rotate(-10 79 76)" />
+            {/* Haunch / hind leg */}
+            <ellipse cx="74" cy="87" rx="10" ry="6.2" />
+            {/* Fluffy round tail */}
+            <circle cx="93" cy="82" r="5.2" />
+
+            {/* Rabbit head */}
+            <circle cx="75" cy="54" r="9.6" />
+            {/* Subtle eye highlight */}
+            <circle cx="70.5" cy="52.5" r="1.4" fill="#fff7e6" opacity="0.85" />
+
+            {/* Long upright rabbit ears */}
+            <g className="rabbit-ears">
+              <ellipse
+                cx="76"
+                cy="34"
+                rx="3.8"
+                ry="13.5"
+                transform="rotate(8 76 34)"
+              />
+              <ellipse
+                cx="84"
+                cy="36"
+                rx="3.6"
+                ry="12.5"
+                transform="rotate(24 84 36)"
+              />
+              {/* Faint warm inner ear glint */}
+              <ellipse
+                cx="76"
+                cy="34"
+                rx="1.6"
+                ry="8"
+                transform="rotate(8 76 34)"
+                fill="#f5e3be"
+                opacity="0.4"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
 
       {/* Floating top HUD */}
       <header className="fixed inset-x-0 top-0 z-30 border-b border-amber-200/20 bg-[#161a32]/72 backdrop-blur-md">

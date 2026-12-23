@@ -208,6 +208,49 @@ body {
   }
 }
 
+@keyframes rabbit-pound {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  42% {
+    transform: rotate(15deg) translateY(-4px);
+  }
+  65% {
+    transform: rotate(-10deg) translateY(3px);
+  }
+  82% {
+    transform: rotate(-2deg) translateY(0.5px);
+  }
+}
+
+@keyframes rabbit-ear-bob {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  42% {
+    transform: rotate(4deg);
+  }
+  65% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes tteok-squish {
+  0%,
+  55%,
+  100% {
+    transform: scale(1, 1);
+  }
+  68% {
+    transform: scale(1.16, 0.8);
+  }
+  80% {
+    transform: scale(0.95, 1.06);
+  }
+}
+
 .twinkle-dot {
   transform-box: fill-box;
   transform-origin: center;
@@ -217,13 +260,31 @@ body {
 }
 
 .sun-breathe {
-  transform-origin: 720px 325px;
+  transform-origin: 720px 265px;
   animation: sun-breathe 5.8s ease-in-out infinite;
 }
 
 .sun-rays-spin {
-  transform-origin: 720px 325px;
+  transform-origin: 720px 265px;
   animation: sun-rays-rotate 90s linear infinite;
+}
+
+.rabbit-pound {
+  transform-box: view-box;
+  transform-origin: 74px 66px;
+  animation: rabbit-pound 1.8s ease-in-out infinite;
+}
+
+.rabbit-ears {
+  transform-box: view-box;
+  transform-origin: 76px 46px;
+  animation: rabbit-ear-bob 1.8s ease-in-out infinite;
+}
+
+.tteok-squish {
+  transform-box: view-box;
+  transform-origin: 42px 66px;
+  animation: tteok-squish 1.8s ease-in-out infinite;
 }
 
 .cloud-drift-left {
@@ -294,7 +355,10 @@ body {
   .garnish-drop-in,
   .bowl-grow-in,
   .match-ring,
-  .toast-enter {
+  .toast-enter,
+  .rabbit-pound,
+  .rabbit-ears,
+  .tteok-squish {
     animation: none !important;
   }
 
