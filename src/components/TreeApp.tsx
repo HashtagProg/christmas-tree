@@ -165,7 +165,7 @@ export function TreeApp({
                   className="truncate text-base font-bold text-amber-100 sm:text-lg"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  함께 키우는 크리스마스 트리
+                  몽피아와 함께 키우는 크리스마스 트리
                 </h1>
                 <span className="hidden rounded-full border border-amber-300/30 bg-amber-300/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200 sm:inline-flex">
                   {metrics.growthLabel}
